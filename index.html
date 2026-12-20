@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ansar Kazbekov — AI Product Builder &amp; Strategy Analyst</title>
+<meta name="description" content="Ansar Kazbekov — University of Arizona Dual-Degree Business & Management, 1st Place Binance Crypto Ideathon KZ, Decentrathon 6.0 QazLOC Winner. AI Product Builder, Founder's Associate & Strategy Analyst.">
+<style>
+  :root {
+    --bg: #090d16;
+    --bg-card: #111827;
+    --bg-card-hover: #162033;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(96, 165, 250, 0.38);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-soft: rgba(59, 130, 246, 0.14);
+    --gold: #fbbf24;
+    --gold-soft: rgba(251, 191, 36, 0.14);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.14), transparent 42%),
+                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.09), transparent 38%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .container {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  /* Navbar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(9, 13, 22, 0.82);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .lang-switch {
+    display: inline-flex;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  /* Hero */
+  .hero {
+    padding: 64px 0 44px;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.25rem);
+    font-weight: 850;
+    letter-spacing: -1.1px;
+    line-height: 1.12;
+    margin-bottom: 16px;
+  }
+  .gradient-text {
+    background: linear-gradient(95deg, #60a5fa, #93c5fd, #34d399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.08rem;
+    color: var(--text-muted);
+    max-width: 780px;
+    margin-bottom: 28px;
+  }
+  .hero-sub strong {
+    color: #e2e8f0;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+  }
+  .btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: #2563eb;
+    border-color: #60a5fa;
+  }
+  /* Metrics strip */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 12px 0 52px;
+  }
+  .metric-card {
+    background: rgba(17, 24, 39, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .metric-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.4px;
+  }
+  .metric-val.gold {
+    color: var(--gold);
+  }
+  .metric-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  /* Section headers */
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+  }
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+  }
+  .section-note {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  /* Project grid */
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-bottom: 56px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    background: var(--bg-card-hover);
+  }
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+  .badge-gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  .badge-blue {
+    background: var(--accent-soft);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.28);
+  }
+  .card h3 {
+    font-size: 1.22rem;
+    font-weight: 780;
+    margin-bottom: 8px;
+  }
+  .card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .card p strong {
+    color: #e2e8f0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(148, 163, 184, 0.1);
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .link-pill {
+    font-size: 0.84rem;
+    font-weight: 650;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.26);
+    padding: 6px 13px;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+  }
+  .link-pill:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  /* Education & Trial Box */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+    margin-bottom: 56px;
+  }
+  .trial-box {
+    background: linear-gradient(135deg, rgba(30, 64, 175, 0.28), rgba(16, 185, 129, 0.14));
+    border: 1px solid rgba(96, 165, 250, 0.35);
+    border-radius: 16px;
+    padding: 26px;
+  }
+  .trial-box h3 {
+    font-size: 1.18rem;
+    margin-bottom: 10px;
+  }
+  .trial-box p {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    margin-bottom: 16px;
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0 44px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #10b981;
+    color: #052e16;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-lang="ru"] { display: none; }
+  body.ru [data-lang="en"] { display: none; }
+  body.ru [data-lang="ru"] { display: block; }
+  body.ru span[data-lang="ru"], body.ru a[data-lang="ru"] { display: inline-flex; }
+</style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>ANSAR KAZBEKOV</span>
+      </div>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="status-pill">
+        <span data-lang="en">Available Full-Time (50+ hrs/wk) &bull; Global Remote (EU &amp; US Overlap) &amp; Relocation</span>
+        <span data-lang="ru">Доступен Full-Time (50+ ч/нед) &bull; Глобальная удалёнка и релокация (Астана / ЕС / ОАЭ)</span>
+      </div>
+
+      <h1 data-lang="en">
+        Business &amp; Unit-Economics Rigor.<br>
+        <span class="gradient-text">24-Hour AI Product Execution.</span>
+      </h1>
+      <h1 data-lang="ru">
+        Финансовая и бизнес-аналитика.<br>
+        <span class="gradient-text">Рабочие AI-прототипы за 24–72 часа.</span>
+      </h1>
+
+      <p class="hero-sub" data-lang="en">
+        I'm <strong>Ansar Kazbekov</strong> — a <strong>University of Arizona (USA) &times; Kozybayev University</strong> Dual-Degree Business &amp; Management senior (EU exchange alumnus at <strong>MRU, Lithuania</strong>). Winner of <strong>1st Place at Binance Crypto Ideathon KZ</strong> and <strong>Decentrathon 6.0 (QazLOC)</strong>. I turn messy FinTech, Web3, and operational bottlenecks into live interactive prototypes, verified data workflows, and board-ready P&amp;L roadmaps using multi-agent AI.
+      </p>
+      <p class="hero-sub" data-lang="ru">
+        Я <strong>Ансар Казбеков</strong> — студент выпускного курса двойного диплома <strong>University of Arizona (США) &times; Kozybayev University</strong> («Бизнес и менеджмент», семестр обмена в ЕС — <strong>MRU, Литва</strong>). Победитель <strong>Binance Crypto Ideathon KZ (1-е место)</strong> и <strong>Decentrathon 6.0 (QazLOC)</strong>. Превращаю сложные продуктовые и бизнес-задачи в живые интерактивные прототипы и точные P&amp;L-стратегии с помощью мультиагентных AI-систем.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="files/Ansar_Kazbekov_CV_EN.pdf" target="_blank" rel="noopener">
+          <span>Download CV (EN, PDF)</span>
+        </a>
+        <a class="btn" href="files/Ansar_Kazbekov_CV_RU.pdf" target="_blank" rel="noopener">
+          <span>Резюме (RU, PDF)</span>
+        </a>
+        <a class="btn" href="https://t.me/nsrkz" target="_blank" rel="noopener">
+          <span>Telegram @nsrkz</span>
+        </a>
+        <button class="btn" onclick="copyEmail()">
+          <span>ngsrqz@gmail.com (Copy)</span>
+        </button>
+        <a class="btn" href="https://github.com/a4ns" target="_blank" rel="noopener">
+          <span>GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="metrics">
+      <div class="metric-card">
+        <div class="metric-val gold">1st Place &bull; $4,000</div>
+        <div class="metric-label" data-lang="en">Binance Crypto Ideathon Kazakhstan (2,000,000 KZT) — Sole Builder of EdFi</div>
+        <div class="metric-label" data-lang="ru">Binance Crypto Ideathon Kazakhstan (2 000 000 ₸) — автор и разработчик EdFi</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val gold">Track Winner</div>
+        <div class="metric-label" data-lang="en">Decentrathon 6.0 QazLOC (500,000 KZT) — 405/405 Human-Reviewed ARB Strings</div>
+        <div class="metric-label" data-lang="ru">Decentrathon 6.0 QazLOC (500 000 ₸) — 405/405 проверенных карточек локализации</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">US + EU</div>
+        <div class="metric-label" data-lang="en">University of Arizona Dual-Degree B.S. + Semester in Vilnius, Lithuania</div>
+        <div class="metric-label" data-lang="ru">Двойной диплом University of Arizona (США) + семестр в Вильнюсе (Литва)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">EN (C1) &bull; RU &bull; KK</div>
+        <div class="metric-label" data-lang="en">Trilingual Product Storytelling, Executive Decks &amp; Multilingual AI QA</div>
+        <div class="metric-label" data-lang="ru">Свободная защита проектов и аналитика на английском (C1), русском и казахском</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div class="section-title" data-lang="en">Shipped Prototypes, Competition Wins &amp; Strategy Cases</div>
+      <div class="section-title" data-lang="ru">Победы, живые прототипы и финансовые кейсы</div>
+    </div>
+
+    <section class="projects">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-gold">1st Place &bull; Binance Crypto Ideathon KZ (2,000,000 KZT)</span>
+          <span class="section-note">Web3 / FinTech / Tokenomics</span>
+        </div>
+        <h3>EdFi — BNB Chain University Learn-to-Earn Platform</h3>
+        <p data-lang="en">
+          Designed the institutional verification loop and BEP-20 tokenomics converting verified university academic milestones into campus payment liquidity across a <strong>6,000-student pilot blueprint</strong>. Directed AI agent workflows solo to deploy an interactive wallet dashboard, QR Scan-Pay receipt flow, and market explorer.
+        </p>
+        <p data-lang="ru">
+          Спроектировал токеномику и замкнутый цикл кампусных платежей (токен BEP-20 EDC) для пилота на <strong>6 000 студентов</strong>. С помощью AI-агентов самостоятельно собрал интерактивный веб-прототип с кошельком, QR-оплатой с чеками и витриной рынков, заняв 1-е место перед жюри Binance.
+        </p>
+        <div class="tags">
+          <span class="tag">Product Architecture</span>
+          <span class="tag">BNB Chain Tokenomics</span>
+          <span class="tag">Interactive Web Prototype</span>
+          <span class="tag">Winner Pitch</span>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://ed-fi.vercel.app" target="_blank" rel="noopener">Launch Live App (ed-fi.vercel.app) &rarr;</a>
+          <a class="link-pill" href="https://ed-fi.vercel.app/demo" target="_blank" rel="noopener">Open Wallet Dashboard &rarr;</a>
+          <a class="link-pill" href="https://github.com/a4ns/EdFi-Site" target="_blank" rel="noopener">GitHub Repo</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-gold">Winner &bull; Decentrathon 6.0 QazLOC Track (500,000 KZT)</span>
+          <span class="section-note">AI QA / Localization Ops / Enterprise Data</span>
+        </div>
+        <h3>locqa — Enterprise Kazakh Localization QA Pipeline (Grand Mobile Case)</h3>
+        <p data-lang="en">
+          Led glossary canonicalization, integration, and final release QA for Team Omn10pus. Built a 10-check offline Flutter ARB verification engine + SHA-bound native reviewer queue: <strong>405/405 strings human-reviewed</strong> and <strong>222 verified fixes applied across 219 keys</strong> with zero broken placeholders.
+        </p>
+        <p data-lang="ru">
+          Отвечал за канонический RU/KK/EN глоссарий (41 термин), финальную интеграцию и аудит качества в команде Omn10pus. Офлайн-движок из 10 проверок Flutter ARB + веб-очередь ревью носителями языка: <strong>405 из 405 карточек прошли ревью</strong>, внесено <strong>222 проверенных исправления в 219 ключах</strong>.
+        </p>
+        <div class="tags">
+          <span class="tag">Human-in-the-Loop QA</span>
+          <span class="tag">RU / KK / EN Glossary</span>
+          <span class="tag">405/405 Audited Cards</span>
+          <span class="tag">Zero-Defect Release</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-blue">Corporate Turnaround &amp; Unit Economics</span>
+          <span class="section-note">P&amp;L Restructuring / Strategy Consulting</span>
+        </div>
+        <h3 data-lang="en">Orbita Electronics — 12-Store Turnaround &amp; P&amp;L Restructuring</h3>
+        <h3 data-lang="ru">Сеть «Орбита» (12 магазинов) — Антикризисная P&amp;L-стратегия и реструктуризация</h3>
+        <p data-lang="en">
+          4-page executive board deck breaking down store-level contribution margins (237M KZT/mo revenue), isolating −7M KZT/mo bleed across 4 loss-making stores, and structuring a 90-day stage-gate hybrid pivot (closures + micro-fulfillment pickup points) delivering <strong>+11.05M KZT/mo (+78.9%) net contribution growth</strong> while protecting &ge;95% e-commerce OTD.
+        </p>
+        <p data-lang="ru">
+          4-страничный управленческий отчёт: декомпозиция сегментной маржи при выручке 237 млн ₸/мес, купирование убытка −7 млн ₸/мес в 4 проблемных точках и 90-дневная гибридная дорожная карта (закрытие + перевод в ПВЗ) с ростом вклада сети на <strong>+11,05 млн ₸/мес (+78,9%)</strong> и контролем OTD доставки &ge;95%.
+        </p>
+        <div class="tags">
+          <span class="tag">P&amp;L Contribution Bridge</span>
+          <span class="tag">90-Day Stage-Gate Roadmap</span>
+          <span class="tag">Bank Covenant KPIs</span>
+          <span class="tag">Retail &amp; E-Commerce Ops</span>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="files/Orbita_Turnaround_Strategy_Case_RU.pdf" target="_blank" rel="noopener">Open 4-Page Board Strategy Deck (PDF) &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-blue">MedTech Hackathon 2026 &bull; Live Clinic API Pilot</span>
+          <span class="section-note">Mobile Product / Clinical AI Integration</span>
+        </div>
+        <h3>MyDoc Clinical AI — Cross-Platform Patient Journey (Android + iOS)</h3>
+        <p data-lang="en">
+          Coordinated a 3-person team and led live integration with clinic backend APIs (MyDoc v1.1.0): 1-tap zero-login patient onboarding, AI smart symptom triage matched against live clinic pricing, and automated medical-record explanation (<strong>132/132 automated verification checks passing</strong>).
+        </p>
+        <p data-lang="ru">
+          Возглавил команду из 3 человек и интеграцию с живым API клиники MyDoc v1.1.0: старт за 1 тап без логин-стены, AI-триаж по актуальному прайсу клиники и понятная пациенту AI-расшифровка медкарты (<strong>132/132 автотестов PASS</strong>).
+        </p>
+        <div class="tags">
+          <span class="tag">Team &amp; API Integration Lead</span>
+          <span class="tag">Android APK + iOS Expo Pilot</span>
+          <span class="tag">Clinical AI Triage</span>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://omn10pus-mydoc-pilot.vercel.app/ios/a40695d5879c21ad6369/" target="_blank" rel="noopener">Open Live iOS Pilot &rarr;</a>
+          <a class="link-pill" href="https://github.com/Erzhan-mul/omn10pus-medtech-2026-app" target="_blank" rel="noopener">GitHub Release &amp; Pitch PDF</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="badge badge-blue">BAITC FinTech Hackathon &bull; Banking Compliance</span>
+          <span class="section-note">Risk Analytics / AML Graph Triage</span>
+        </div>
+        <h3>DalaAI — Explainable Bank AML Transaction Graph Triage</h3>
+        <p data-lang="en">
+          Zero-install offline AML investigation workbench ranking <strong>2,248 bank clients</strong> across <strong>6 explainable transaction-graph typologies</strong> into an auditable top-50 review queue with evidence cards and next-data-request prompts.
+        </p>
+        <p data-lang="ru">
+          Офлайн-интерфейс банковского AML-аналитика: ранжирование <strong>2 248 клиентов</strong> по <strong>6 объяснимым ролям в графе переводов</strong>, формирование очереди проверки топ-50, карточки доказательств и рекомендации по запросу документов.
+        </p>
+        <div class="tags">
+          <span class="tag">FinTech Risk &amp; AML</span>
+          <span class="tag">2,248-Client Graph</span>
+          <span class="tag">Explainable Triage UX</span>
+        </div>
+        <div class="card-links">
+          <a class="link-pill" href="https://github.com/BAITC-Hacks/hack-0c0b2c2f-zherimai" target="_blank" rel="noopener">Inspect Repository &amp; Docs &rarr;</a>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h3 data-lang="en">Education &amp; International Background</h3>
+        <h3 data-lang="ru">Образование и международный опыт</h3>
+        <p data-lang="en">
+          <strong>University of Arizona (USA) &times; Kozybayev University</strong><br>
+          Dual-Degree B.S. in Business &amp; Management (Expected Jul 2027). All classroom coursework completed — available 50–70 hrs/week full-time immediately.
+        </p>
+        <p data-lang="ru">
+          <strong>University of Arizona (США) &times; Kozybayev University</strong><br>
+          Двойной диплом бакалавра «Бизнес и менеджмент (US)» (выпуск: июль 2027). Аудиторные занятия завершены — доступен на полный день (50–70 ч/нед).
+        </p>
+        <p data-lang="en" style="margin-bottom:0;">
+          <strong>Mykolas Romeris University (Vilnius, Lithuania)</strong><br>
+          European Union Academic Exchange Semester (Jan 2026 – Jun 2026).
+        </p>
+        <p data-lang="ru" style="margin-bottom:0;">
+          <strong>Mykolas Romeris University (Вильнюс, Литва)</strong><br>
+          Семестр академического обмена в Европейском Союзе (янв 2026 – июн 2026).
+        </p>
+      </div>
+
+      <div class="trial-box">
+        <h3 data-lang="en">For Founders &amp; Hiring Managers: 1-Week Paid Trial Sprint</h3>
+        <h3 data-lang="ru">Для фаундеров и нанимающих менеджеров: тестовый спринт</h3>
+        <p data-lang="en">
+          Hiring a <strong>Founder's Associate, AI Product Builder, GTM/AI Ops Generalist, or Associate PM/Analyst</strong>? Hand me one real product bottleneck, competitor teardown, or internal AI workflow — I am happy to start with a high-output 1-week trial sprint delivering a live working prototype and unit-economics brief.
+        </p>
+        <p data-lang="ru">
+          Ищете <strong>Associate Product Manager, бизнес-аналитика или AI Product Builder</strong>? Готов выполнить боевое кейс-задание или выйти на оплачиваемый тестовый спринт (1 неделя): разберу бизнес-процесс, посчитаю экономику и соберу живой рабочий прототип.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://t.me/nsrkz" target="_blank" rel="noopener">Message on Telegram</a>
+          <a class="btn" href="mailto:ngsrqz@gmail.com">Email ngsrqz@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Ansar Kazbekov &bull; ngsrqz@gmail.com &bull; +7 777 609 4064 &bull; Telegram @nsrkz</div>
+      <div>English (C1) &bull; Русский &bull; Қазақша</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">Copied ngsrqz@gmail.com to clipboard</div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('ru', lang === 'ru');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    }
+    function copyEmail() {
+      navigator.clipboard.writeText('ngsrqz@gmail.com');
+      var t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(function() { t.classList.remove('show'); }, 2200);
+    }
+  </script>
+</body>
+</html>
