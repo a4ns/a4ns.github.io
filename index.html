@@ -4,11 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ansar Kazbekov — AI Product Builder &amp; Strategy Analyst</title>
-<meta name="description" content="Ansar Kazbekov — AI Product Builder & Strategy Analyst. University of Arizona Dual-Degree B.S. (GPA 3.78/4.00 Honors Track), EU Exchange (MRU Lithuania), 1st Place Binance Crypto Ideathon KZ, Decentrathon 6.0 QazLOC Winner. Systems & 3D Interactive Labs.">
+<link rel="canonical" href="https://a4ns.github.io/">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Ansar Kazbekov — Strategy, Operations & Systems Builder. U of Arizona Honors (GPA 3.78), 1st Place Binance KZ, AI products & 3D WebGL2 studios.">
 <meta property="og:title" content="Ansar Kazbekov — AI Product Builder & Strategy Analyst">
-<meta property="og:description" content="Unit-economics rigor, 24-hour AI product execution, and bare-metal systems & 3D studios. Available 50+ hrs/wk globally.">
-<meta property="og:type" content="website">
+<meta property="og:description" content="Strategy, Operations & Systems Builder. GPA 3.78/4.00, +78.9% turnaround, 1st Place Binance KZ, 50+ hrs/wk UTC+5.">
 <meta property="og:url" content="https://a4ns.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ansar Kazbekov">
+<meta property="og:image" content="https://a4ns.github.io/files/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ansar Kazbekov — Strategy, Operations and Systems Builder portfolio card with 3D studio previews">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ansar Kazbekov — AI Product Builder & Strategy Analyst">
+<meta name="twitter:description" content="Strategy, Operations & Systems Builder. GPA 3.78/4.00, +78.9% turnaround, 1st Place Binance KZ, 50+ hrs/wk UTC+5.">
+<meta name="twitter:image" content="https://a4ns.github.io/files/og-card.jpg">
+<meta name="twitter:image:alt" content="Ansar Kazbekov — Strategy, Operations and Systems Builder portfolio card with 3D studio previews">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23e4dcc8' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23f4f3ef'%3EA%3C/text%3E%3C/svg%3E">
 <style>
   :root {
@@ -21,7 +34,7 @@
     --divider: rgba(255, 255, 255, 0.06);
     --text: #f4f3ef;
     --text-secondary: #a6a6ae;
-    --text-muted: #71717a;
+    --text-muted: #94949f;
     --accent: #e4dcc8;
     --accent-soft: rgba(228, 220, 200, 0.08);
     --accent-border: rgba(228, 220, 200, 0.24);
@@ -61,6 +74,12 @@
 
   button {
     font-family: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 1.5px solid var(--accent);
+    outline-offset: 2px;
   }
 
   /* Language visibility without overriding natural display properties */
@@ -765,6 +784,19 @@
       gap: 2px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -780,8 +812,8 @@
         <a href="#background"><span class="i18n-en">Background</span><span class="i18n-ru">Образование</span></a>
       </div>
       <div class="lang-switch" role="group" aria-label="Language switch">
-        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btn-ru" type="button" onclick="setLang('ru')">РУС</button>
+        <button class="lang-btn active" id="btn-en" type="button" aria-pressed="true" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ru" type="button" aria-pressed="false" onclick="setLang('ru')">РУС</button>
       </div>
     </div>
   </nav>
@@ -1345,8 +1377,12 @@
       document.title = isRu
         ? 'Ансар Казбеков — AI Product Builder и стратегический аналитик'
         : 'Ansar Kazbekov — AI Product Builder & Strategy Analyst';
-      document.getElementById('btn-en').classList.toggle('active', !isRu);
-      document.getElementById('btn-ru').classList.toggle('active', isRu);
+      var btnEn = document.getElementById('btn-en');
+      var btnRu = document.getElementById('btn-ru');
+      btnEn.classList.toggle('active', !isRu);
+      btnRu.classList.toggle('active', isRu);
+      btnEn.setAttribute('aria-pressed', String(!isRu));
+      btnRu.setAttribute('aria-pressed', String(isRu));
       try { localStorage.setItem('a4ns_lang', isRu ? 'ru' : 'en'); } catch (e) {}
     }
 
