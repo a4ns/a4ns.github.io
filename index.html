@@ -513,33 +513,23 @@
     color: var(--text);
   }
 
-  /* Flagship Media Card (Dombyra 3D) */
-  .media-card {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: 0;
+  /* 3D Studio Showcase Cards (Side-by-Side, Native 1200x630 Aspect) */
+  .studio-card {
     padding: 0;
     overflow: hidden;
   }
 
-  .media-body {
-    padding: 26px 28px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .media-visual {
+  .studio-visual {
     position: relative;
-    background: #16110e;
-    border-left: 1px solid var(--border);
-    min-height: 256px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    background: #101012;
+    border-bottom: 1px solid var(--border);
     overflow: hidden;
   }
 
-  .media-visual img {
+  .studio-visual img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -548,57 +538,15 @@
     transition: transform 0.35s ease;
   }
 
-  .media-card:hover .media-visual img {
+  .studio-card:hover .studio-visual img {
     transform: scale(1.02);
   }
 
-  /* Secondary Studio Strip (Cybertruck 3D) */
-  .studio-strip {
-    display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: 24px;
-    align-items: stretch;
-  }
-
-  .studio-specs {
-    background: var(--surface-inset);
-    border: 1px solid var(--divider);
-    border-radius: 8px;
-    padding: 16px 18px;
+  .studio-body {
+    padding: 22px 24px 24px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 11px;
-  }
-
-  .studio-spec-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--divider);
-    font-size: 0.8rem;
-  }
-
-  .studio-spec-item:last-child {
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-
-  .studio-spec-k {
-    color: var(--text-muted);
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
-  .studio-spec-v {
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    text-align: right;
+    flex-grow: 1;
   }
 
   /* Education & Trial Sprint */
@@ -740,16 +688,8 @@
     .metric:nth-child(2) {
       border-bottom: 1px solid var(--border);
     }
-    .media-card,
-    .studio-strip,
     .closing-grid {
       grid-template-columns: 1fr;
-    }
-    .media-visual {
-      border-left: none;
-      border-top: 1px solid var(--border);
-      min-height: 0;
-      aspect-ratio: 1200 / 630;
     }
     .bento-grid {
       grid-template-columns: 1fr;
@@ -808,9 +748,14 @@
     .metric:last-child {
       border-bottom: none;
     }
-    .card,
-    .media-body {
+    .card {
       padding: 20px;
+    }
+    .studio-card {
+      padding: 0;
+    }
+    .studio-body {
+      padding: 18px 20px 20px;
     }
     .section {
       margin-bottom: 52px;
@@ -827,7 +772,7 @@
   <nav class="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        Ansar Kazbekov<span class="brand-sep">/</span><span class="brand-role i18n-en">Product &amp; Strategy</span><span class="brand-role i18n-ru">Продукт и стратегия</span>
+        <span class="i18n-en">Ansar Kazbekov</span><span class="i18n-ru">Ансар Казбеков</span><span class="brand-sep">/</span><span class="brand-role i18n-en">Product &amp; Strategy</span><span class="brand-role i18n-ru">Продукт и стратегия</span>
       </a>
       <div class="nav-links">
         <a href="#commercial"><span class="i18n-en">Commercial &amp; AI</span><span class="i18n-ru">Продукты и кейсы</span></a>
@@ -847,7 +792,7 @@
     <section class="hero">
       <div class="eyebrow">
         <span class="eyebrow-tag i18n-en">50+ hrs/wk &middot; Full-Time Ready</span>
-        <span class="eyebrow-tag i18n-ru">50+ ч/нед &middot; Full-Time</span>
+        <span class="eyebrow-tag i18n-ru">50+ ч/нед &middot; Полная занятость</span>
         <span class="i18n-en">Kazakhstan (UTC+5) &mdash; Remote Global / Open to Relocation</span>
         <span class="i18n-ru">Казахстан (UTC+5) &middot; Удалённо / готов к релокации</span>
         <span class="eyebrow-sep">&middot;</span>
@@ -882,7 +827,7 @@
           </a>
           <a class="btn" href="files/Ansar_Kazbekov_CV_AI_Tutor_EN.pdf" target="_blank" rel="noopener">
             <span class="i18n-en">CV &middot; AI Tutor (PDF)</span>
-            <span class="i18n-ru">Резюме &middot; AI Tutor (PDF)</span>
+            <span class="i18n-ru">Резюме &middot; AI-тьютор (EN)</span>
           </a>
         </div>
         <div class="cta-divider" aria-hidden="true"></div>
@@ -948,7 +893,7 @@
           <div class="card-top">
             <span class="pill pill-award i18n-en">1st Place &middot; Binance Crypto Ideathon KZ ($4,000 / 2M KZT)</span>
             <span class="pill pill-award i18n-ru">1-е место &middot; Binance Crypto Ideathon KZ ($4,000 / 2 млн ₸)</span>
-            <span class="card-meta">Web3 / FinTech / Tokenomics &middot; 2025</span>
+            <span class="card-meta"><span class="i18n-en">Web3 / FinTech / Tokenomics &middot; 2025</span><span class="i18n-ru">Web3 / FinTech / Токеномика &middot; 2025</span></span>
           </div>
           <h3>EdFi &mdash; <span class="i18n-en">BNB Chain University Learn-to-Earn Platform</span><span class="i18n-ru">Университетская Web3-платформа Learn-to-Earn на BNB Chain</span></h3>
           <p class="i18n-en">
@@ -958,10 +903,10 @@
             Спроектировал токеномику BEP-20, модель верификации академических достижений и замкнутый цикл кампусных платежей для пилота на <strong>6 000 студентов</strong>. С помощью AI-агентов самостоятельно собрал и задеплоил интерактивный веб-прототип с кошельком, QR Scan-Pay с чеками и витриной рынков &mdash; занял 1-е место в Казахстане перед жюри Binance.
           </p>
           <div class="spec-row">
-            <span class="spec">Product Lead &amp; Sole Builder</span>
-            <span class="spec">BNB Chain Tokenomics</span>
-            <span class="spec">6,000-Student Pilot</span>
-            <span class="spec">Interactive Live App</span>
+            <span class="spec"><span class="i18n-en">Product Lead &amp; Sole Builder</span><span class="i18n-ru">Продуктовый лид и билдер</span></span>
+            <span class="spec"><span class="i18n-en">BNB Chain Tokenomics</span><span class="i18n-ru">Токеномика BNB Chain</span></span>
+            <span class="spec"><span class="i18n-en">6,000-Student Pilot</span><span class="i18n-ru">Пилот на 6 000 студентов</span></span>
+            <span class="spec"><span class="i18n-en">Interactive Live App</span><span class="i18n-ru">Живое веб-приложение</span></span>
           </div>
           <div class="card-actions">
             <a class="action-link" href="https://ed-fi.vercel.app" target="_blank" rel="noopener">
@@ -993,9 +938,9 @@
             Отвечал за канонический RU/KK/EN глоссарий (41 термин), интеграцию и финальный QA в команде Omn10pus на кейсе Grand Mobile. Офлайн-движок из 10 проверок Flutter ARB + SHA-очередь ревью носителями: <strong>405/405 проверенных строк</strong> и <strong>222 подтверждённых правки в 219 продакшн-ключах</strong> без сломанных плейсхолдеров.
           </p>
           <div class="spec-row">
-            <span class="spec">405/405 Audited</span>
-            <span class="spec">219 Production Keys</span>
-            <span class="spec">10-Rule Engine</span>
+            <span class="spec"><span class="i18n-en">405/405 Audited</span><span class="i18n-ru">405/405 проверено</span></span>
+            <span class="spec"><span class="i18n-en">219 Production Keys</span><span class="i18n-ru">219 продакшн-ключей</span></span>
+            <span class="spec"><span class="i18n-en">10-Rule Engine</span><span class="i18n-ru">Движок из 10 правил</span></span>
             <span class="spec">RU &rarr; KK QA</span>
           </div>
         </article>
@@ -1016,9 +961,9 @@
             4-страничный стратегический отчёт для совета директоров: декомпозиция маржинальности 12 магазинов (выручка 237 млн ₸/мес), купирование убытка &minus;7 млн ₸/мес в 4 точках и 90-дневная гибридная модель (закрытие + ПВЗ) с ростом вклада на <strong>+78,9% (+11,05 млн ₸/мес)</strong> при OTD доставки &ge;95%.
           </p>
           <div class="spec-row">
-            <span class="spec">+78.9% Margin Uplift</span>
-            <span class="spec">90-Day Stage-Gate</span>
-            <span class="spec">&ge;95% OTD SLA</span>
+            <span class="spec"><span class="i18n-en">+78.9% Margin Uplift</span><span class="i18n-ru">+78,9% к марже</span></span>
+            <span class="spec"><span class="i18n-en">90-Day Stage-Gate</span><span class="i18n-ru">План на 90 дней</span></span>
+            <span class="spec"><span class="i18n-en">&ge;95% OTD SLA</span><span class="i18n-ru">OTD доставки &ge;95%</span></span>
           </div>
           <div class="card-actions">
             <a class="action-link" href="files/Orbita_Turnaround_Strategy_Case_RU.pdf" target="_blank" rel="noopener">
@@ -1043,7 +988,7 @@
           </p>
           <div class="spec-row">
             <span class="spec">MyDoc API v1.1.0</span>
-            <span class="spec">132/132 Checks PASS</span>
+            <span class="spec"><span class="i18n-en">132/132 Checks PASS</span><span class="i18n-ru">132/132 автотестов PASS</span></span>
             <span class="spec">Android + iOS</span>
           </div>
           <div class="card-actions">
@@ -1071,9 +1016,9 @@
             Офлайн-рабочее место банковского AML-аналитика: ранжирование <strong>2 248 клиентов</strong> по <strong>6 объяснимым ролям риска</strong> в графе переводов с формированием очереди топ-50, карточками доказательств и рекомендациями запроса документов.
           </p>
           <div class="spec-row">
-            <span class="spec">2,248 Bank Clients</span>
-            <span class="spec">6 Risk Roles</span>
-            <span class="spec">Top-50 Queue</span>
+            <span class="spec"><span class="i18n-en">2,248 Bank Clients</span><span class="i18n-ru">2 248 клиентов банка</span></span>
+            <span class="spec"><span class="i18n-en">6 Risk Roles</span><span class="i18n-ru">6 ролей риска</span></span>
+            <span class="spec"><span class="i18n-en">Top-50 Queue</span><span class="i18n-ru">Очередь топ-50</span></span>
           </div>
           <div class="card-actions">
             <a class="action-link" href="https://github.com/BAITC-Hacks/hack-0c0b2c2f-zherimai" target="_blank" rel="noopener">
@@ -1104,25 +1049,28 @@
 
       <div class="bento-grid">
 
-        <!-- 1. Dombyra 3D Studio (Featured Media Card) -->
-        <article class="card card-span-2 media-card">
-          <div class="media-body">
+        <!-- 1. Dombyra 3D Studio -->
+        <article class="card studio-card">
+          <a class="studio-visual" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener" aria-label="Launch Concert Quraq Dombyra 3D Studio">
+            <img src="files/dombyra-preview.jpg" width="1200" height="630" alt="Concert Quraq Dombyra 3D Studio preview" loading="lazy">
+          </a>
+          <div class="studio-body">
             <div class="card-top">
               <span class="pill pill-award i18n-en">Live Interactive 3D Studio</span>
               <span class="pill pill-award i18n-ru">Живая 3D-студия</span>
               <span class="card-meta">Three.js r187 &middot; WebAudio</span>
             </div>
-            <h3>Concert Quraq Dombyra 3D Studio</h3>
+            <h3><span class="i18n-en">Concert Quraq Dombyra 3D Studio</span><span class="i18n-ru">Концертная домбра Quraq &mdash; 3D-студия</span></h3>
             <p class="i18n-en">
-              Procedural Three.js r187 luthier studio rendering an Abai-model Kazakh concert dombyra with individual inlaid staves, interactive string plucking powered by real-time <strong>Karplus-Strong WebAudio synthesis</strong>, exploded anatomy view, 7 studio cameras, and client-side glTF 2.0 export.
+              Procedural Three.js r187 luthier studio rendering an Abai-model Kazakh concert dombyra with inlaid staves, interactive string plucking via real-time <strong>Karplus-Strong WebAudio synthesis</strong>, exploded anatomy view, 7 studio cameras, and client-side glTF 2.0 export.
             </p>
             <p class="i18n-ru">
               Процедурная 3D-студия концертной казахской домбры (модель Абая) на Three.js r187: наборная дека и клёпки, живой щипок струн на <strong>WebAudio-синтезе Карплуса&ndash;Стронга</strong>, разборная анатомия, 7 ракурсов и экспорт в glTF 2.0.
             </p>
             <div class="spec-row">
-              <span class="spec">Procedural Three.js r187</span>
-              <span class="spec">Karplus-Strong WebAudio</span>
-              <span class="spec">glTF 2.0 Export</span>
+              <span class="spec"><span class="i18n-en">Procedural 3D</span><span class="i18n-ru">Процедурный 3D</span></span>
+              <span class="spec"><span class="i18n-en">Karplus-Strong WebAudio</span><span class="i18n-ru">Синтез Карплуса&ndash;Стронга</span></span>
+              <span class="spec"><span class="i18n-en">glTF 2.0 Export</span><span class="i18n-ru">Экспорт glTF 2.0</span></span>
             </div>
             <div class="card-actions">
               <a class="action-link" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener">
@@ -1134,55 +1082,39 @@
               </a>
             </div>
           </div>
-          <a class="media-visual" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener" aria-label="Launch Concert Quraq Dombyra 3D Studio">
-            <img src="files/dombyra-preview.jpg" alt="Concert Quraq Dombyra 3D Studio preview" loading="lazy">
-          </a>
         </article>
 
         <!-- 2. Cybertruck 3D Studio -->
-        <article class="card card-span-2">
-          <div class="studio-strip">
-            <div style="display:flex; flex-direction:column;">
-              <div class="card-top">
-                <span class="pill pill-award i18n-en">Live Interactive 3D Studio</span>
-                <span class="pill pill-award i18n-ru">Живая 3D-студия</span>
-                <span class="card-meta">Three.js r187 &middot; WebGL2 PBR</span>
-              </div>
-              <h3>Cybertruck 3D Interactive Studio</h3>
-              <p class="i18n-en" style="margin-bottom:14px;">
-                Offline-ready Three.js r187 WebGL2 showcase of the 2024 Foundation Series featuring brushed stainless-steel PBR shading, animated articulated closures (tonneau vault, frunk, tailgate, doors), lighting controls, and 3 studio lighting environments.
-              </p>
-              <p class="i18n-ru" style="margin-bottom:14px;">
-                Офлайн-совместимая 3D-витрина Cybertruck Foundation Series на Three.js r187 (WebGL2): PBR-шейдер шлифованной стали, анимированные створки и крышка кузова, управление светом и 3 студийных окружения.
-              </p>
-              <div class="card-actions" style="border-top:none; padding-top:4px;">
-                <a class="action-link" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener">
-                  <span class="i18n-en">Launch 3D Studio &nearr;</span>
-                  <span class="i18n-ru">Запустить 3D-студию &nearr;</span>
-                </a>
-                <a class="action-link action-link-ghost" href="https://github.com/a4ns/cybertruck-3d" target="_blank" rel="noopener">
-                  <span>GitHub</span>
-                </a>
-              </div>
+        <article class="card studio-card">
+          <a class="studio-visual" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener" aria-label="Launch Cybertruck 3D Interactive Studio">
+            <img src="files/cybertruck-preview.jpg" width="1200" height="630" alt="Cybertruck 3D Interactive Studio preview" loading="lazy">
+          </a>
+          <div class="studio-body">
+            <div class="card-top">
+              <span class="pill pill-award i18n-en">Live Interactive 3D Studio</span>
+              <span class="pill pill-award i18n-ru">Живая 3D-студия</span>
+              <span class="card-meta">Three.js r187 &middot; WebGL2 PBR</span>
             </div>
-            <div class="studio-specs">
-              <div class="studio-spec-item">
-                <span class="studio-spec-k i18n-en">Renderer</span>
-                <span class="studio-spec-k i18n-ru">Рендер</span>
-                <span class="studio-spec-v">Three.js r187 &middot; Offline PBR</span>
-              </div>
-              <div class="studio-spec-item">
-                <span class="studio-spec-k i18n-en">Kinematics</span>
-                <span class="studio-spec-k i18n-ru">Механика</span>
-                <span class="studio-spec-v i18n-en">Articulated Closures &amp; Lighting</span>
-                <span class="studio-spec-v i18n-ru">Створки, кузов и оптика</span>
-              </div>
-              <div class="studio-spec-item">
-                <span class="studio-spec-k i18n-en">Scenes</span>
-                <span class="studio-spec-k i18n-ru">Сцены</span>
-                <span class="studio-spec-v i18n-en">3 Studio Environments</span>
-                <span class="studio-spec-v i18n-ru">3 студийных окружения</span>
-              </div>
+            <h3><span class="i18n-en">Cybertruck 3D Interactive Studio</span><span class="i18n-ru">Cybertruck &mdash; интерактивная 3D-студия</span></h3>
+            <p class="i18n-en">
+              Offline-ready Three.js r187 WebGL2 showcase of the 2024 Foundation Series featuring brushed stainless-steel PBR shading, animated articulated closures (tonneau vault, frunk, tailgate, doors), lighting controls, and 3 studio lighting environments.
+            </p>
+            <p class="i18n-ru">
+              Офлайн-совместимая 3D-витрина Cybertruck Foundation Series на Three.js r187 (WebGL2): PBR-шейдер шлифованной стали, анимированные створки и крышка кузова, управление оптикой и 3 студийных окружения.
+            </p>
+            <div class="spec-row">
+              <span class="spec"><span class="i18n-en">Offline WebGL2 PBR</span><span class="i18n-ru">Офлайн WebGL2 PBR</span></span>
+              <span class="spec"><span class="i18n-en">Articulated Closures</span><span class="i18n-ru">Анимация створок</span></span>
+              <span class="spec"><span class="i18n-en">3 Studio Scenes</span><span class="i18n-ru">3 студийных сцены</span></span>
+            </div>
+            <div class="card-actions">
+              <a class="action-link" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener">
+                <span class="i18n-en">Launch 3D Studio &nearr;</span>
+                <span class="i18n-ru">Запустить 3D-студию &nearr;</span>
+              </a>
+              <a class="action-link action-link-ghost" href="https://github.com/a4ns/cybertruck-3d" target="_blank" rel="noopener">
+                <span>GitHub</span>
+              </a>
             </div>
           </div>
         </article>
@@ -1202,8 +1134,8 @@
             Bare-metal движок на C23, AArch64 ASM, Vulkan 1.4 и прямом Wayland DMA-BUF под Apple Silicon M2 Linux. Единственная внешняя зависимость &mdash; <strong>libc.so.6</strong>, <strong>0 вызовов malloc</strong> в игровом цикле, размер бинарника 2,57 MiB.
           </p>
           <div class="spec-row">
-            <span class="spec">libc.so.6 only</span>
-            <span class="spec">0 malloc</span>
+            <span class="spec"><span class="i18n-en">libc.so.6 only</span><span class="i18n-ru">Только libc.so.6</span></span>
+            <span class="spec"><span class="i18n-en">0 malloc</span><span class="i18n-ru">0 вызовов malloc</span></span>
             <span class="spec">Vulkan 1.4</span>
           </div>
           <div class="card-actions">
@@ -1229,9 +1161,9 @@
             Clean-room компилятор на Rust без внешних зависимостей, 3D-планировщик SRAM-тайлов, <strong>формальный верификатор Z3 QF_BV</strong> и 32 MiB симулятор для Apple M2 Neural Engine (<code>drm/ane_accel</code>).
           </p>
           <div class="spec-row">
-            <span class="spec">Rust Compiler</span>
-            <span class="spec">Z3 QF_BV Verifier</span>
-            <span class="spec">32 MiB SRAM Sim</span>
+            <span class="spec"><span class="i18n-en">Rust Compiler</span><span class="i18n-ru">Компилятор Rust</span></span>
+            <span class="spec"><span class="i18n-en">Z3 QF_BV Verifier</span><span class="i18n-ru">Верификатор Z3 QF_BV</span></span>
+            <span class="spec"><span class="i18n-en">32 MiB SRAM Sim</span><span class="i18n-ru">Симулятор 32 MiB SRAM</span></span>
           </div>
           <div class="card-actions">
             <a class="action-link" href="https://github.com/a4ns/open-h14-cc" target="_blank" rel="noopener">
@@ -1256,9 +1188,9 @@
             Bare-metal движок 4-way спекулятивного CoW-форка микро-ВМ на Apple Silicon <code>/dev/kvm</code> (<strong>откат за 1,79 мкс</strong> без userfaultfd) и отладчик Time-Travel на аппаратных watchpoint-точках.
           </p>
           <div class="spec-row">
-            <span class="spec">/dev/kvm CoW Fork</span>
-            <span class="spec">1.79 &micro;s Rewind</span>
-            <span class="spec">Time-Travel Debugger</span>
+            <span class="spec"><span class="i18n-en">/dev/kvm CoW Fork</span><span class="i18n-ru">CoW-форк /dev/kvm</span></span>
+            <span class="spec"><span class="i18n-en">1.79 &micro;s Rewind</span><span class="i18n-ru">Откат за 1,79 мкс</span></span>
+            <span class="spec"><span class="i18n-en">Time-Travel Debugger</span><span class="i18n-ru">Time-Travel отладчик</span></span>
           </div>
           <div class="card-actions">
             <a class="action-link" href="https://github.com/a4ns/amx-worldfork" target="_blank" rel="noopener">
@@ -1273,7 +1205,7 @@
           <div class="card-top">
             <span class="pill i18n-en">Private Production System</span>
             <span class="pill i18n-ru">Приватная продакшн-система</span>
-            <span class="card-meta">Pure Rust &middot; Voice &amp; AI OS</span>
+            <span class="card-meta"><span class="i18n-en">Pure Rust &middot; Voice &amp; AI OS</span><span class="i18n-ru">Чистый Rust &middot; Голосовой AI OS</span></span>
           </div>
           <h3>Q. + Soz v3.1</h3>
           <p class="i18n-en">
@@ -1283,9 +1215,9 @@
             Персональный чисто-Rust голосовой и Second-Brain AI-слой для ежедневной работы 50+ ч/нед: <strong>тёплая голосовая диктовка за 548 мс</strong>, локальная гибридная память и <strong>3,1 MiB суммарного резидентного следа демонов</strong> на ARM64 Linux.
           </p>
           <div class="spec-row">
-            <span class="spec">548ms Warm Dictation</span>
-            <span class="spec">3.1 MiB Live Daemons</span>
-            <span class="spec">Pure Rust &middot; Private</span>
+            <span class="spec"><span class="i18n-en">548ms Warm Dictation</span><span class="i18n-ru">Диктовка за 548 мс</span></span>
+            <span class="spec"><span class="i18n-en">3.1 MiB Live Daemons</span><span class="i18n-ru">3,1 MiB RAM демонов</span></span>
+            <span class="spec"><span class="i18n-en">Pure Rust &middot; Private</span><span class="i18n-ru">Чистый Rust &middot; Приватно</span></span>
           </div>
         </article>
 
@@ -1391,7 +1323,7 @@
       <div class="footer-links">
         <a href="files/Ansar_Kazbekov_CV_EN.pdf" target="_blank" rel="noopener">CV EN</a>
         <a href="files/Ansar_Kazbekov_CV_RU.pdf" target="_blank" rel="noopener">CV RU</a>
-        <a href="files/Ansar_Kazbekov_CV_AI_Tutor_EN.pdf" target="_blank" rel="noopener">AI Tutor CV</a>
+        <a href="files/Ansar_Kazbekov_CV_AI_Tutor_EN.pdf" target="_blank" rel="noopener"><span class="i18n-en">AI Tutor CV</span><span class="i18n-ru">AI-тьютор CV (EN)</span></a>
         <a href="https://github.com/a4ns" target="_blank" rel="noopener">GitHub</a>
         <a href="https://t.me/nsrkz" target="_blank" rel="noopener">@nsrkz</a>
       </div>
