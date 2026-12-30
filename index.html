@@ -1,1411 +1,513 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ansar Kazbekov — AI Product Builder &amp; Strategy Analyst</title>
-<link rel="canonical" href="https://a4ns.github.io/">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b0b0c">
-<meta name="description" content="Ansar Kazbekov — Strategy, Operations & Systems Builder. U of Arizona Honors (GPA 3.78), 1st Place Binance KZ, AI products & 3D WebGL2 studios.">
-<meta property="og:title" content="Ansar Kazbekov — AI Product Builder & Strategy Analyst">
-<meta property="og:description" content="Strategy, Operations & Systems Builder. GPA 3.78/4.00, +78.9% turnaround, 1st Place Binance KZ, 50+ hrs/wk UTC+5.">
-<meta property="og:url" content="https://a4ns.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Ansar Kazbekov">
-<meta property="og:image" content="https://a4ns.github.io/files/og-card.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ansar Kazbekov — Strategy, Operations and Systems Builder portfolio card with 3D studio previews">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ansar Kazbekov — AI Product Builder & Strategy Analyst">
-<meta name="twitter:description" content="Strategy, Operations & Systems Builder. GPA 3.78/4.00, +78.9% turnaround, 1st Place Binance KZ, 50+ hrs/wk UTC+5.">
-<meta name="twitter:image" content="https://a4ns.github.io/files/og-card.jpg">
-<meta name="twitter:image:alt" content="Ansar Kazbekov — Strategy, Operations and Systems Builder portfolio card with 3D studio previews">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23e4dcc8' stroke-opacity='0.35'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='15' font-weight='700' fill='%23f4f3ef'%3EA%3C/text%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #0b0b0c;
-    --surface: #121214;
-    --surface-hover: #17171a;
-    --surface-inset: #19191d;
-    --border: rgba(255, 255, 255, 0.085);
-    --border-strong: rgba(255, 255, 255, 0.17);
-    --divider: rgba(255, 255, 255, 0.06);
-    --text: #f4f3ef;
-    --text-secondary: #a6a6ae;
-    --text-muted: #94949f;
-    --accent: #e4dcc8;
-    --accent-soft: rgba(228, 220, 200, 0.08);
-    --accent-border: rgba(228, 220, 200, 0.24);
-    --btn-primary-bg: #f4f3ef;
-    --btn-primary-text: #0b0b0c;
-    --btn-primary-hover: #ffffff;
-    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    background: var(--bg);
-  }
-
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.58;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-variant-numeric: tabular-nums;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  button {
-    font-family: inherit;
-  }
-
-  a:focus-visible,
-  button:focus-visible {
-    outline: 1.5px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  /* Language visibility without overriding natural display properties */
-  body:not(.ru) .i18n-ru { display: none !important; }
-  body.ru .i18n-en { display: none !important; }
-
-  .container {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  /* Sticky Minimal Navigation */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(11, 11, 12, 0.86);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .nav-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
-    gap: 16px;
-  }
-
-  .brand {
-    font-size: 0.92rem;
-    font-weight: 650;
-    letter-spacing: -0.015em;
-    color: var(--text);
-    white-space: nowrap;
-  }
-
-  .brand-sep {
-    color: var(--text-muted);
-    font-weight: 400;
-    margin: 0 7px;
-  }
-
-  .brand-role {
-    color: var(--text-muted);
-    font-weight: 450;
-    font-size: 0.86rem;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-  }
-
-  .nav-links a {
-    transition: color 0.15s ease;
-  }
-
-  .nav-links a:hover {
-    color: var(--text);
-  }
-
-  .lang-switch {
-    display: inline-flex;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 7px;
-    padding: 2px;
-    flex-shrink: 0;
-  }
-
-  .lang-btn {
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.03em;
-    padding: 5px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
-  }
-
-  .lang-btn:hover {
-    color: var(--text);
-  }
-
-  .lang-btn.active {
-    background: var(--text);
-    color: var(--bg);
-  }
-
-  /* Hero Section */
-  .hero {
-    padding: 50px 0 28px;
-  }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.76rem;
-    color: var(--text-secondary);
-    letter-spacing: 0.02em;
-    margin-bottom: 20px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-  }
-
-  .eyebrow-tag {
-    color: var(--accent);
-    border: 1px solid var(--accent-border);
-    background: var(--accent-soft);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .eyebrow-sep {
-    color: var(--text-muted);
-  }
-
-  h1 {
-    font-size: clamp(2.15rem, 4.3vw, 3.25rem);
-    font-weight: 700;
-    letter-spacing: -0.038em;
-    line-height: 1.09;
-    color: var(--text);
-    max-width: 880px;
-    margin-bottom: 18px;
-  }
-
-  .h1-muted {
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-
-  .hero-lead {
-    font-size: 1.02rem;
-    color: var(--text-secondary);
-    max-width: 760px;
-    line-height: 1.64;
-    margin-bottom: 28px;
-  }
-
-  .hero-lead strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  /* CTA Bar */
-  .cta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .cta-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .cta-divider {
-    width: 1px;
-    height: 22px;
-    background: var(--border-strong);
-    margin: 0 4px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 38px;
-    padding: 0 14px;
-    border-radius: 8px;
-    font-size: 0.84rem;
-    font-weight: 550;
-    letter-spacing: -0.01em;
-    cursor: pointer;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .btn:hover {
-    background: var(--surface-hover);
-    border-color: var(--border-strong);
-  }
-
-  .btn-primary {
-    background: var(--btn-primary-bg);
-    border-color: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-    font-weight: 650;
-  }
-
-  .btn-primary:hover {
-    background: var(--btn-primary-hover);
-    border-color: var(--btn-primary-hover);
-  }
-
-  .btn-subtle {
-    background: transparent;
-    border-color: var(--border);
-    color: var(--text-secondary);
-  }
-
-  .btn-subtle:hover {
-    background: var(--surface);
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-
-  .btn-mono {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-  }
-
-  /* Proof Metrics Strip */
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--surface);
-    margin: 30px 0 50px;
-    overflow: hidden;
-  }
-
-  .metric {
-    padding: 18px 20px;
-    border-right: 1px solid var(--border);
-  }
-
-  .metric:last-child {
-    border-right: none;
-  }
-
-  .metric-val {
-    font-family: var(--mono);
-    font-size: 1.15rem;
-    font-weight: 650;
-    color: var(--text);
-    letter-spacing: -0.02em;
-    margin-bottom: 5px;
-  }
-
-  .metric-val.accent {
-    color: var(--accent);
-  }
-
-  .metric-label {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    line-height: 1.45;
-  }
-
-  /* Section Headings */
-  .section {
-    padding-top: 8px;
-    margin-bottom: 68px;
-  }
-
-  .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 10px 24px;
-    padding-bottom: 14px;
-    margin-bottom: 22px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .section-kicker {
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .section-title {
-    font-size: 1.38rem;
-    font-weight: 680;
-    letter-spacing: -0.025em;
-    color: var(--text);
-  }
-
-  .section-desc {
-    font-size: 0.86rem;
-    color: var(--text-secondary);
-    max-width: 420px;
-  }
-
-  /* Commercial Bento Grid (1 Flagship + 2x2) */
-  .bento-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.16s ease, background 0.16s ease;
-  }
-
-  .card:hover {
-    border-color: var(--border-strong);
-    background: var(--surface-hover);
-  }
-
-  .card-span-2 {
-    grid-column: span 2;
-  }
-
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .pill {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 550;
-    letter-spacing: 0.02em;
-    padding: 3px 8px;
-    border-radius: 5px;
-    border: 1px solid var(--border);
-    background: var(--surface-inset);
-    color: var(--text-secondary);
-  }
-
-  .pill-award {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
-  }
-
-  .card-meta {
-    font-family: var(--mono);
-    font-size: 0.73rem;
-    color: var(--text-muted);
-  }
-
-  .card h3 {
-    font-size: 1.12rem;
-    font-weight: 660;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 9px;
-    line-height: 1.3;
-  }
-
-  .card-span-2 h3 {
-    font-size: 1.24rem;
-  }
-
-  .card p {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    margin-bottom: 16px;
-    flex-grow: 1;
-  }
-
-  .card p strong {
-    color: var(--text);
-    font-weight: 580;
-  }
-
-  .spec-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
-
-  .spec {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid var(--divider);
-    padding: 3px 8px;
-    border-radius: 5px;
-  }
-
-  .card-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--divider);
-    margin-top: auto;
-  }
-
-  .action-link {
-    font-size: 0.82rem;
-    font-weight: 580;
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 5px 11px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--surface-inset);
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-  }
-
-  .action-link:hover {
-    background: var(--text);
-    border-color: var(--text);
-    color: var(--bg);
-  }
-
-  .action-link-ghost {
-    background: transparent;
-    color: var(--text-secondary);
-  }
-
-  .action-link-ghost:hover {
-    background: var(--surface-inset);
-    border-color: var(--border-strong);
-    color: var(--text);
-  }
-
-  /* 3D Studio Showcase Cards (Side-by-Side, Native 1200x630 Aspect) */
-  .studio-card {
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .studio-visual {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 1200 / 630;
-    background: #101012;
-    border-bottom: 1px solid var(--border);
-    overflow: hidden;
-  }
-
-  .studio-visual img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    transition: transform 0.35s ease;
-  }
-
-  .studio-card:hover .studio-visual img {
-    transform: scale(1.02);
-  }
-
-  .studio-body {
-    padding: 22px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-  }
-
-  /* Education & Trial Sprint */
-  .closing-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 64px;
-  }
-
-  .edu-block {
-    padding-bottom: 16px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid var(--divider);
-  }
-
-  .edu-block:last-child {
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: none;
-  }
-
-  .edu-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 4px;
-  }
-
-  .edu-school {
-    font-size: 0.95rem;
-    font-weight: 640;
-    color: var(--text);
-  }
-
-  .edu-date {
-    font-family: var(--mono);
-    font-size: 0.74rem;
-    color: var(--text-muted);
-    white-space: nowrap;
-  }
-
-  .edu-detail {
-    font-size: 0.86rem;
-    color: var(--text-secondary);
-    line-height: 1.55;
-  }
-
-  .edu-detail strong {
-    color: var(--text);
-    font-weight: 580;
-  }
-
-  .trial-card {
-    border-top: 1px solid var(--accent-border);
-    background: var(--surface);
-  }
-
-  .trial-list {
-    list-style: none;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .trial-list li {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    padding-left: 16px;
-    position: relative;
-  }
-
-  .trial-list li::before {
-    content: "—";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-  }
-
-  /* Footer */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 26px 0 44px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px 24px;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: 0.76rem;
-  }
-
-  .footer-links a:hover {
-    color: var(--text);
-  }
-
-  /* Copy Toast */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 0.82rem;
-    font-weight: 600;
-    padding: 10px 15px;
-    border-radius: 8px;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(8px);
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index: 100;
-  }
-
-  .toast.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Responsive */
-  @media (max-width: 900px) {
-    .metrics {
-      grid-template-columns: repeat(2, 1fr);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ansar K. — Selected Works</title>
+  <meta name="description" content="Ansar K. — Independent product, strategy, and interactive 3D web showcase.">
+  <link rel="canonical" href="https://a4ns.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a4ns.github.io/">
+  <meta property="og:title" content="Ansar K. — Selected Works">
+  <meta property="og:description" content="Independent product, strategy, and interactive 3D web showcase.">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111114'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f5f5f7' font-family='system-ui,sans-serif' font-size='15' font-weight='600'%3EAK%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --surface-hover: #17171c;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #e4e4e7;
+      --radius: 16px;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+      --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
     }
-    .metric:nth-child(2) {
-      border-right: none;
-    }
-    .metric:nth-child(1),
-    .metric:nth-child(2) {
-      border-bottom: 1px solid var(--border);
-    }
-    .closing-grid {
-      grid-template-columns: 1fr;
-    }
-    .bento-grid {
-      grid-template-columns: 1fr;
-    }
-    .card-span-2 {
-      grid-column: span 1;
-    }
-    .nav-links {
-      display: none;
-    }
-  }
 
-  @media (max-width: 560px) {
-    .container {
-      padding: 0 18px;
-    }
-    .brand-sep,
-    .brand-role {
-      display: none;
-    }
-    .hero {
-      padding: 36px 0 24px;
-    }
-    .eyebrow {
-      gap: 6px 8px;
-    }
-    .eyebrow-sep {
-      display: none;
-    }
-    h1 {
-      font-size: 1.9rem;
-    }
-    .hero-lead {
-      font-size: 0.94rem;
-    }
-    .cta-divider {
-      display: none;
-    }
-    .cta-group {
-      width: 100%;
-    }
-    .btn {
-      font-size: 0.81rem;
-      padding: 0 12px;
-      height: 36px;
-    }
-    .metrics {
-      grid-template-columns: 1fr;
-      margin: 28px 0 48px;
-    }
-    .metric {
-      border-right: none;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-    }
-    .metric:last-child {
-      border-bottom: none;
-    }
-    .card {
-      padding: 20px;
-    }
-    .studio-card {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
       padding: 0;
     }
-    .studio-body {
-      padding: 18px 20px 20px;
-    }
-    .section {
-      margin-bottom: 52px;
-    }
-    .edu-head {
-      flex-direction: column;
-      gap: 2px;
-    }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
     html {
-      scroll-behavior: auto;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
     }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(255, 255, 255, 0.045), transparent 70%),
+        var(--bg);
     }
-  }
-</style>
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    [data-lang="en"] .i18n-ru { display: none; }
+    [data-lang="ru"] .i18n-en { display: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-role {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--text);
+      color: #0a0a0c;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      padding: 64px 0 72px;
+    }
+
+    .hero {
+      max-width: 660px;
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .grid-3d {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0e0e11;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .card-foot {
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    a.mini-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mini-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 34px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .foot-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 720px) {
+      main { padding: 40px 0 52px; }
+      .grid-3d, .list { grid-template-columns: 1fr; }
+      .brand-role { display: none; }
+    }
+  </style>
 </head>
 <body>
-
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">
-        <span class="i18n-en">Ansar Kazbekov</span><span class="i18n-ru">Ансар Казбеков</span><span class="brand-sep">/</span><span class="brand-role i18n-en">Product &amp; Strategy</span><span class="brand-role i18n-ru">Продукт и стратегия</span>
-      </a>
-      <div class="nav-links">
-        <a href="#commercial"><span class="i18n-en">Commercial &amp; AI</span><span class="i18n-ru">Продукты и кейсы</span></a>
-        <a href="#labs"><span class="i18n-en">Systems &amp; 3D Labs</span><span class="i18n-ru">Системы и 3D</span></a>
-        <a href="#background"><span class="i18n-en">Background</span><span class="i18n-ru">Образование</span></a>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <span>Ansar K.</span>
+        <span class="brand-role i18n-en">/ Selected Works</span>
+        <span class="brand-role i18n-ru">/ Избранные проекты</span>
       </div>
       <div class="lang-switch" role="group" aria-label="Language switch">
-        <button class="lang-btn active" id="btn-en" type="button" aria-pressed="true" onclick="setLang('en')">EN</button>
-        <button class="lang-btn" id="btn-ru" type="button" aria-pressed="false" onclick="setLang('ru')">РУС</button>
+        <button class="lang-btn" id="btn-en" type="button" aria-pressed="true">EN</button>
+        <button class="lang-btn" id="btn-ru" type="button" aria-pressed="false">RU</button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <main class="container" id="top">
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div class="eyebrow">
+          <span class="i18n-en">Product · Strategy · Interactive Web</span>
+          <span class="i18n-ru">Продукт · Стратегия · Интерактивный веб</span>
+        </div>
+        <h1>Ansar K.</h1>
+        <p class="subtitle i18n-en">
+          Independent product builder turning strategy, unit-economics analysis, and rapid AI workflows into interactive web applications and real-time 3D browser studios.
+        </p>
+        <p class="subtitle i18n-ru">
+          Независимый продакт-билдер: объединяю стратегию, юнит-экономику и AI-воркфлоу для быстрого запуска интерактивных веб-приложений и 3D-студий в браузере.
+        </p>
+      </section>
 
-    <!-- HERO: Commercial, FinTech & AI Product Builder -->
-    <section class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-tag i18n-en">50+ hrs/wk &middot; Full-Time Ready</span>
-        <span class="eyebrow-tag i18n-ru">50+ ч/нед &middot; Полная занятость</span>
-        <span class="i18n-en">Kazakhstan (UTC+5) &mdash; Remote Global / Open to Relocation</span>
-        <span class="i18n-ru">Казахстан (UTC+5) &middot; Удалённо / готов к релокации</span>
-        <span class="eyebrow-sep">&middot;</span>
-        <span>EN C1 / RU / KK</span>
+      <div class="section-head">
+        <span class="section-title i18n-en">01 · Interactive 3D Studios</span>
+        <span class="section-title i18n-ru">01 · Интерактивные 3D-студии</span>
+        <span class="section-title">WebGL2 / Three.js</span>
       </div>
 
-      <h1 class="i18n-en">
-        Ansar Kazbekov<br>
-        <span class="h1-muted">AI Product Builder &amp; Strategy Analyst.</span>
-      </h1>
-      <h1 class="i18n-ru">
-        Ансар Казбеков<br>
-        <span class="h1-muted">AI Product Builder и стратегический аналитик.</span>
-      </h1>
-
-      <p class="hero-lead i18n-en">
-        <strong>University of Arizona &times; Kozybayev Dual-Degree B.S.</strong> senior (<strong>GPA 3.78/4.00, Honors Track</strong>) and <strong>EU Exchange alumnus (MRU, Lithuania)</strong>. Winner of <strong>1st Place at Binance Crypto Ideathon KZ ($4,000)</strong> and <strong>Decentrathon 6.0 QazLOC</strong>. I pair corporate P&amp;L and unit-economics rigor with 24&ndash;72 hour multi-agent AI product execution &mdash; plus independent bare-metal systems &amp; 3D engineering below.
-      </p>
-      <p class="hero-lead i18n-ru">
-        Студент выпускного курса двойного диплома <strong>University of Arizona (США) &times; Kozybayev University</strong> (<strong>GPA 3.78/4.00, Honors Track</strong>) и выпускник обмена в ЕС (<strong>MRU, Литва</strong>). Победитель <strong>Binance Crypto Ideathon KZ (1-е место, $4,000)</strong> и <strong>Decentrathon 6.0 QazLOC</strong>. Сочетаю финансовую и P&amp;L-аналитику с запуском живых AI-прототипов за 24&ndash;72 часа &mdash; и глубокой системной/3D-разработкой ниже.
-      </p>
-
-      <div class="cta-bar">
-        <div class="cta-group">
-          <a class="btn btn-primary" href="files/Ansar_Kazbekov_CV_EN.pdf" target="_blank" rel="noopener">
-            <span class="i18n-en">CV &middot; EN (PDF)</span>
-            <span class="i18n-ru">Резюме &middot; EN (PDF)</span>
-          </a>
-          <a class="btn" href="files/Ansar_Kazbekov_CV_RU.pdf" target="_blank" rel="noopener">
-            <span class="i18n-en">CV &middot; RU (PDF)</span>
-            <span class="i18n-ru">Резюме &middot; RU (PDF)</span>
-          </a>
-          <a class="btn" href="files/Ansar_Kazbekov_CV_AI_Tutor_EN.pdf" target="_blank" rel="noopener">
-            <span class="i18n-en">CV &middot; AI Tutor (PDF)</span>
-            <span class="i18n-ru">Резюме &middot; AI-тьютор (EN)</span>
-          </a>
-        </div>
-        <div class="cta-divider" aria-hidden="true"></div>
-        <div class="cta-group">
-          <button class="btn btn-subtle btn-mono" type="button" onclick="copyEmail()">
-            <span>ngsrqz@gmail.com</span>
-            <span class="i18n-en" style="color:var(--text-muted)">(Copy)</span>
-            <span class="i18n-ru" style="color:var(--text-muted)">(Коп.)</span>
-          </button>
-          <a class="btn btn-subtle" href="https://t.me/nsrkz" target="_blank" rel="noopener">
-            <span>Telegram @nsrkz</span>
-          </a>
-          <a class="btn btn-subtle" href="https://github.com/a4ns" target="_blank" rel="noopener">
-            <span>GitHub</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="metrics">
-        <div class="metric">
-          <div class="metric-val accent"><span class="i18n-en">1st Place &middot; $4,000</span><span class="i18n-ru">1-е место &middot; $4,000</span></div>
-          <div class="metric-label i18n-en">Binance Crypto Ideathon KZ (2M KZT) &mdash; Sole Builder of EdFi</div>
-          <div class="metric-label i18n-ru">Binance Crypto Ideathon KZ (2 млн ₸) &mdash; автор и билдер EdFi</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val accent">405 / 405</div>
-          <div class="metric-label i18n-en">Decentrathon 6.0 QazLOC Winner &mdash; Audited RU&rarr;KK Production Keys</div>
-          <div class="metric-label i18n-ru">Победитель Decentrathon 6.0 QazLOC &mdash; аудит RU&rarr;KK строк</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val">GPA 3.78 / 4.00</div>
-          <div class="metric-label i18n-en">U of Arizona Dual-Degree B.S. (Honors) + EU Exchange (MRU)</div>
-          <div class="metric-label i18n-ru">Двойной диплом U of Arizona (Honors) + обмен в ЕС (MRU)</div>
-        </div>
-        <div class="metric">
-          <div class="metric-val"><span class="i18n-en">50+ hrs/wk</span><span class="i18n-ru">50+ ч/нед</span></div>
-          <div class="metric-label i18n-en">Immediate Full-Time &middot; Trilingual EN (C1) / RU / KK</div>
-          <div class="metric-label i18n-ru">Доступен сразу на полный день &middot; EN (C1) / RU / KK</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 01: Flagship Commercial, FinTech & AI Products -->
-    <section class="section" id="commercial">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">01 &mdash; <span class="i18n-en">Commercial, FinTech &amp; AI Products</span><span class="i18n-ru">Коммерческие, FinTech и AI-продукты</span></div>
-          <h2 class="section-title i18n-en">Shipped Products &amp; Strategy Cases</h2>
-          <h2 class="section-title i18n-ru">Продукты, победы и кейсы</h2>
-        </div>
-        <div class="section-desc i18n-en">
-          End-to-end execution across product architecture, live prototypes, QA pipelines, and corporate P&amp;L modeling.
-        </div>
-        <div class="section-desc i18n-ru">
-          Полный цикл: продуктовая архитектура, живые прототипы, QA-пайплайны и финансовое P&amp;L-моделирование.
-        </div>
-      </div>
-
-      <div class="bento-grid">
-
-        <!-- 1. EdFi (Flagship Full-Width) -->
-        <article class="card card-span-2">
-          <div class="card-top">
-            <span class="pill pill-award i18n-en">1st Place &middot; Binance Crypto Ideathon KZ ($4,000 / 2M KZT)</span>
-            <span class="pill pill-award i18n-ru">1-е место &middot; Binance Crypto Ideathon KZ ($4,000 / 2 млн ₸)</span>
-            <span class="card-meta"><span class="i18n-en">Web3 / FinTech / Tokenomics &middot; 2025</span><span class="i18n-ru">Web3 / FinTech / Токеномика &middot; 2025</span></span>
+      <section class="grid-3d" aria-label="3D Studios">
+        <a class="card" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="files/dombyra-preview.jpg" alt="Concert Quraq Dombyra 3D Studio preview" loading="eager">
           </div>
-          <h3>EdFi &mdash; <span class="i18n-en">BNB Chain University Learn-to-Earn Platform</span><span class="i18n-ru">Университетская Web3-платформа Learn-to-Earn на BNB Chain</span></h3>
-          <p class="i18n-en">
-            Designed the institutional verification model, BEP-20 tokenomics, and closed-loop campus payment economy converting verified academic milestones into liquid student rewards across a <strong>6,000-student pilot blueprint</strong>. Directed multi-agent AI workflows solo to deploy a responsive live prototype featuring an interactive wallet dashboard, QR Scan-Pay receipt flow, and market explorer &mdash; pitched and won 1st place nationally before Binance judges.
-          </p>
-          <p class="i18n-ru">
-            Спроектировал токеномику BEP-20, модель верификации академических достижений и замкнутый цикл кампусных платежей для пилота на <strong>6 000 студентов</strong>. С помощью AI-агентов самостоятельно собрал и задеплоил интерактивный веб-прототип с кошельком, QR Scan-Pay с чеками и витриной рынков &mdash; занял 1-е место в Казахстане перед жюри Binance.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">Product Lead &amp; Sole Builder</span><span class="i18n-ru">Продуктовый лид и билдер</span></span>
-            <span class="spec"><span class="i18n-en">BNB Chain Tokenomics</span><span class="i18n-ru">Токеномика BNB Chain</span></span>
-            <span class="spec"><span class="i18n-en">6,000-Student Pilot</span><span class="i18n-ru">Пилот на 6 000 студентов</span></span>
-            <span class="spec"><span class="i18n-en">Interactive Live App</span><span class="i18n-ru">Живое веб-приложение</span></span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://ed-fi.vercel.app" target="_blank" rel="noopener">
-              <span class="i18n-en">Launch Live App &nearr;</span>
-              <span class="i18n-ru">Открыть Live-приложение &nearr;</span>
-            </a>
-            <a class="action-link action-link-ghost" href="https://ed-fi.vercel.app/demo" target="_blank" rel="noopener">
-              <span class="i18n-en">Interactive Wallet Demo &nearr;</span>
-              <span class="i18n-ru">Демо кошелька &nearr;</span>
-            </a>
-            <a class="action-link action-link-ghost" href="https://github.com/a4ns/EdFi-Site" target="_blank" rel="noopener">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 2. locqa -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill pill-award i18n-en">Winner &middot; Decentrathon 6.0 QazLOC</span>
-            <span class="pill pill-award i18n-ru">Победитель &middot; Decentrathon 6.0 QazLOC</span>
-            <span class="card-meta"><span class="i18n-en">AI QA &middot; Nov 2026</span><span class="i18n-ru">AI QA &middot; Ноя 2026</span></span>
-          </div>
-          <h3>locqa &mdash; <span class="i18n-en">Kazakh Localization QA Pipeline</span><span class="i18n-ru">Пайплайн QA казахской локализации</span></h3>
-          <p class="i18n-en">
-            Led canonical glossary design (41 RU/KK/EN terms), dataset integration, and release QA for Team Omn10pus on the Grand Mobile case. Built a 10-rule offline Flutter ARB verification engine + SHA-bound native reviewer queue: <strong>405/405 human-reviewed strings</strong> and <strong>222 verified fixes across 219 production keys</strong> with zero broken placeholders.
-          </p>
-          <p class="i18n-ru">
-            Отвечал за канонический RU/KK/EN глоссарий (41 термин), интеграцию и финальный QA в команде Omn10pus на кейсе Grand Mobile. Офлайн-движок из 10 проверок Flutter ARB + SHA-очередь ревью носителями: <strong>405/405 проверенных строк</strong> и <strong>222 подтверждённых правки в 219 продакшн-ключах</strong> без сломанных плейсхолдеров.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">405/405 Audited</span><span class="i18n-ru">405/405 проверено</span></span>
-            <span class="spec"><span class="i18n-en">219 Production Keys</span><span class="i18n-ru">219 продакшн-ключей</span></span>
-            <span class="spec"><span class="i18n-en">10-Rule Engine</span><span class="i18n-ru">Движок из 10 правил</span></span>
-            <span class="spec">RU &rarr; KK QA</span>
-          </div>
-        </article>
-
-        <!-- 3. Orbita Electronics -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill i18n-en">Corporate Turnaround &amp; P&amp;L</span>
-            <span class="pill i18n-ru">Антикризисный P&amp;L</span>
-            <span class="card-meta"><span class="i18n-en">Unit Economics &middot; Nov 2026</span><span class="i18n-ru">Unit-экономика &middot; Ноя 2026</span></span>
-          </div>
-          <h3 class="i18n-en">Orbita Electronics &mdash; 12-Store Turnaround Strategy</h3>
-          <h3 class="i18n-ru">Сеть «Орбита» &mdash; Антикризисная реструктуризация (12 точек)</h3>
-          <p class="i18n-en">
-            4-page board-ready turnaround report decomposing store-level contribution margins across 12 retail outlets (237M KZT/mo revenue), isolating &minus;7M KZT/mo bleed across 4 loss-making locations, and modeling a 90-day hybrid pivot (closures + micro-fulfillment hubs) yielding <strong>+78.9% (+11.05M KZT/mo) contribution margin uplift</strong> while holding &ge;95% e-commerce OTD.
-          </p>
-          <p class="i18n-ru">
-            4-страничный стратегический отчёт для совета директоров: декомпозиция маржинальности 12 магазинов (выручка 237 млн ₸/мес), купирование убытка &minus;7 млн ₸/мес в 4 точках и 90-дневная гибридная модель (закрытие + ПВЗ) с ростом вклада на <strong>+78,9% (+11,05 млн ₸/мес)</strong> при OTD доставки &ge;95%.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">+78.9% Margin Uplift</span><span class="i18n-ru">+78,9% к марже</span></span>
-            <span class="spec"><span class="i18n-en">90-Day Stage-Gate</span><span class="i18n-ru">План на 90 дней</span></span>
-            <span class="spec"><span class="i18n-en">&ge;95% OTD SLA</span><span class="i18n-ru">OTD доставки &ge;95%</span></span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="files/Orbita_Turnaround_Strategy_Case_RU.pdf" target="_blank" rel="noopener">
-              <span class="i18n-en">Read 4-Page Board Deck (PDF) &nearr;</span>
-              <span class="i18n-ru">Открыть 4-стр. отчёт (PDF) &nearr;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 4. MyDoc Clinical AI -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill">MedTech Hackathon 2026</span>
-            <span class="card-meta"><span class="i18n-en">Clinical AI &middot; Dec 2026</span><span class="i18n-ru">Clinical AI &middot; Дек 2026</span></span>
-          </div>
-          <h3>MyDoc Clinical AI &mdash; <span class="i18n-en">Patient Journey Pilot</span><span class="i18n-ru">Мобильный Clinical AI-пилот</span></h3>
-          <p class="i18n-en">
-            Led a 3-person team and live integration with clinic backend APIs (MyDoc v1.1.0) across Android APK and iOS Expo pilots: 1-tap zero-login patient onboarding, AI smart symptom triage grounded in live clinic pricing, and automated plain-language medical-record explanation (<strong>132/132 automated verification checks passing</strong>).
-          </p>
-          <p class="i18n-ru">
-            Возглавил команду из 3 человек и интеграцию с живым API клиники MyDoc v1.1.0 на Android APK и iOS Expo: старт в 1 тап без логин-стены, AI-триаж по актуальному прайсу клиники и понятная расшифровка медкарты (<strong>132/132 автотестов PASS</strong>).
-          </p>
-          <div class="spec-row">
-            <span class="spec">MyDoc API v1.1.0</span>
-            <span class="spec"><span class="i18n-en">132/132 Checks PASS</span><span class="i18n-ru">132/132 автотестов PASS</span></span>
-            <span class="spec">Android + iOS</span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://omn10pus-mydoc-pilot.vercel.app/ios/a40695d5879c21ad6369/" target="_blank" rel="noopener">
-              <span class="i18n-en">Open Live iOS Pilot &nearr;</span>
-              <span class="i18n-ru">Открыть iOS-пилот &nearr;</span>
-            </a>
-            <a class="action-link action-link-ghost" href="https://github.com/Erzhan-mul/omn10pus-medtech-2026-app" target="_blank" rel="noopener">
-              <span>GitHub</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 5. DalaAI AML Graph Triage -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill">BAITC FinTech Hackathon</span>
-            <span class="card-meta"><span class="i18n-en">AML Risk &middot; Sep 2026</span><span class="i18n-ru">AML-риски &middot; Сен 2026</span></span>
-          </div>
-          <h3>DalaAI &mdash; <span class="i18n-en">Explainable Bank AML Graph Triage</span><span class="i18n-ru">Объяснимый AML-триаж по графу переводов</span></h3>
-          <p class="i18n-en">
-            Zero-install offline AML investigation workbench ranking <strong>2,248 bank clients</strong> across <strong>6 explainable network risk roles</strong> into an auditable top-50 review queue with transaction-graph context, evidence cards, and structured next-data-request prompts.
-          </p>
-          <p class="i18n-ru">
-            Офлайн-рабочее место банковского AML-аналитика: ранжирование <strong>2 248 клиентов</strong> по <strong>6 объяснимым ролям риска</strong> в графе переводов с формированием очереди топ-50, карточками доказательств и рекомендациями запроса документов.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">2,248 Bank Clients</span><span class="i18n-ru">2 248 клиентов банка</span></span>
-            <span class="spec"><span class="i18n-en">6 Risk Roles</span><span class="i18n-ru">6 ролей риска</span></span>
-            <span class="spec"><span class="i18n-en">Top-50 Queue</span><span class="i18n-ru">Очередь топ-50</span></span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://github.com/BAITC-Hacks/hack-0c0b2c2f-zherimai" target="_blank" rel="noopener">
-              <span class="i18n-en">Inspect Repository &nearr;</span>
-              <span class="i18n-ru">Открыть репозиторий &nearr;</span>
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SECTION 02: Systems & 3D Interactive Labs -->
-    <section class="section" id="labs">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">02 &mdash; <span class="i18n-en">Technical Depth &amp; Craft</span><span class="i18n-ru">Инженерная глубина</span></div>
-          <h2 class="section-title i18n-en">Systems &amp; 3D Interactive Labs</h2>
-          <h2 class="section-title i18n-ru">Системные и 3D интерактивные лаборатории</h2>
-        </div>
-        <div class="section-desc i18n-en">
-          For technical founders: independent browser 3D studios, bare-metal Apple Silicon systems, formal verification, and private Rust AI infrastructure.
-        </div>
-        <div class="section-desc i18n-ru">
-          Для технических фаундеров: независимые 3D-студии в браузере, bare-metal системы на Apple Silicon, формальная верификация и приватный Rust AI OS.
-        </div>
-      </div>
-
-      <div class="bento-grid">
-
-        <!-- 1. Dombyra 3D Studio -->
-        <article class="card studio-card">
-          <a class="studio-visual" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener" aria-label="Launch Concert Quraq Dombyra 3D Studio">
-            <img src="files/dombyra-preview.jpg" width="1200" height="630" alt="Concert Quraq Dombyra 3D Studio preview" loading="lazy">
-          </a>
-          <div class="studio-body">
-            <div class="card-top">
-              <span class="pill pill-award i18n-en">Live Interactive 3D Studio</span>
-              <span class="pill pill-award i18n-ru">Живая 3D-студия</span>
-              <span class="card-meta">Three.js r187 &middot; WebAudio</span>
+          <div class="card-body">
+            <div class="card-meta">THREE.JS R187 · WEBAUDIO</div>
+            <div class="card-title">
+              <span class="i18n-en">Concert Quraq Dombyra 3D Studio</span>
+              <span class="i18n-ru">3D-студия концертной домбры</span>
             </div>
-            <h3><span class="i18n-en">Concert Quraq Dombyra 3D Studio</span><span class="i18n-ru">Концертная домбра Quraq &mdash; 3D-студия</span></h3>
-            <p class="i18n-en">
-              Procedural Three.js r187 luthier studio rendering an Abai-model Kazakh concert dombyra with inlaid staves, interactive string plucking via real-time <strong>Karplus-Strong WebAudio synthesis</strong>, exploded anatomy view, 7 studio cameras, and client-side glTF 2.0 export.
+            <p class="card-desc i18n-en">
+              Procedural luthier studio with inlaid wood geometry, real-time Karplus-Strong string acoustics, exploded anatomy view, and glTF 2.0 export.
             </p>
-            <p class="i18n-ru">
-              Процедурная 3D-студия концертной казахской домбры (модель Абая) на Three.js r187: наборная дека и клёпки, живой щипок струн на <strong>WebAudio-синтезе Карплуса&ndash;Стронга</strong>, разборная анатомия, 7 ракурсов и экспорт в glTF 2.0.
+            <p class="card-desc i18n-ru">
+              Процедурная 3D-студия с интерактивным звучанием струн (Karplus-Strong WebAudio), послойным разбором конструкции и экспортом glTF 2.0.
             </p>
-            <div class="spec-row">
-              <span class="spec"><span class="i18n-en">Procedural 3D</span><span class="i18n-ru">Процедурный 3D</span></span>
-              <span class="spec"><span class="i18n-en">Karplus-Strong WebAudio</span><span class="i18n-ru">Синтез Карплуса&ndash;Стронга</span></span>
-              <span class="spec"><span class="i18n-en">glTF 2.0 Export</span><span class="i18n-ru">Экспорт glTF 2.0</span></span>
+            <div class="tags">
+              <span class="tag">Procedural 3D</span>
+              <span class="tag">WebAudio</span>
+              <span class="tag">glTF 2.0</span>
             </div>
-            <div class="card-actions">
-              <a class="action-link" href="https://a4ns.github.io/dombyra-3d/" target="_blank" rel="noopener">
-                <span class="i18n-en">Launch 3D Studio &nearr;</span>
-                <span class="i18n-ru">Запустить 3D-студию &nearr;</span>
-              </a>
-              <a class="action-link action-link-ghost" href="https://github.com/a4ns/dombyra-3d" target="_blank" rel="noopener">
-                <span>GitHub</span>
-              </a>
+            <div class="card-foot">
+              <span class="i18n-en">Open Studio</span>
+              <span class="i18n-ru">Открыть студию</span>
+              <span>&#8599;</span>
             </div>
           </div>
-        </article>
+        </a>
 
-        <!-- 2. Cybertruck 3D Studio -->
-        <article class="card studio-card">
-          <a class="studio-visual" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener" aria-label="Launch Cybertruck 3D Interactive Studio">
-            <img src="files/cybertruck-preview.jpg" width="1200" height="630" alt="Cybertruck 3D Interactive Studio preview" loading="lazy">
-          </a>
-          <div class="studio-body">
-            <div class="card-top">
-              <span class="pill pill-award i18n-en">Live Interactive 3D Studio</span>
-              <span class="pill pill-award i18n-ru">Живая 3D-студия</span>
-              <span class="card-meta">Three.js r187 &middot; WebGL2 PBR</span>
+        <a class="card" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="files/cybertruck-preview.jpg" alt="Cybertruck 3D Interactive Studio preview" loading="eager">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">THREE.JS R187 · WEBGL2 PBR</div>
+            <div class="card-title">
+              <span class="i18n-en">Cybertruck 3D Interactive Studio</span>
+              <span class="i18n-ru">Интерактивная 3D-студия Cybertruck</span>
             </div>
-            <h3><span class="i18n-en">Cybertruck 3D Interactive Studio</span><span class="i18n-ru">Cybertruck &mdash; интерактивная 3D-студия</span></h3>
-            <p class="i18n-en">
-              Offline-ready Three.js r187 WebGL2 showcase of the 2024 Foundation Series featuring brushed stainless-steel PBR shading, animated articulated closures (tonneau vault, frunk, tailgate, doors), lighting controls, and 3 studio lighting environments.
+            <p class="card-desc i18n-en">
+              Offline-ready WebGL2 PBR showcase with brushed stainless-steel shading, articulated doors, frunk, tonneau vault, and 3 studio lighting rigs.
             </p>
-            <p class="i18n-ru">
-              Офлайн-совместимая 3D-витрина Cybertruck Foundation Series на Three.js r187 (WebGL2): PBR-шейдер шлифованной стали, анимированные створки и крышка кузова, управление оптикой и 3 студийных окружения.
+            <p class="card-desc i18n-ru">
+              Офлайн WebGL2 PBR-витрина с анимированными дверями, багажником, крышкой кузова и тремя студийными сценами освещения.
             </p>
-            <div class="spec-row">
-              <span class="spec"><span class="i18n-en">Offline WebGL2 PBR</span><span class="i18n-ru">Офлайн WebGL2 PBR</span></span>
-              <span class="spec"><span class="i18n-en">Articulated Closures</span><span class="i18n-ru">Анимация створок</span></span>
-              <span class="spec"><span class="i18n-en">3 Studio Scenes</span><span class="i18n-ru">3 студийных сцены</span></span>
+            <div class="tags">
+              <span class="tag">WebGL2 PBR</span>
+              <span class="tag">Articulated Rig</span>
+              <span class="tag">3 Scenes</span>
             </div>
-            <div class="card-actions">
-              <a class="action-link" href="https://a4ns.github.io/cybertruck-3d/" target="_blank" rel="noopener">
-                <span class="i18n-en">Launch 3D Studio &nearr;</span>
-                <span class="i18n-ru">Запустить 3D-студию &nearr;</span>
-              </a>
-              <a class="action-link action-link-ghost" href="https://github.com/a4ns/cybertruck-3d" target="_blank" rel="noopener">
-                <span>GitHub</span>
-              </a>
+            <div class="card-foot">
+              <span class="i18n-en">Open Studio</span>
+              <span class="i18n-ru">Открыть студию</span>
+              <span>&#8599;</span>
             </div>
           </div>
-        </article>
+        </a>
+      </section>
 
-        <!-- 3. 0blocks (qblocks-zero) -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill i18n-en">Bare-Metal Engine</span>
-            <span class="pill i18n-ru">Bare-Metal движок</span>
-            <span class="card-meta">C23 &middot; AArch64 ASM &middot; Vulkan 1.4</span>
-          </div>
-          <h3>0blocks (qblocks-zero)</h3>
-          <p class="i18n-en">
-            Zero-dependency C23 and AArch64 assembly Vulkan 1.4 &amp; raw Wayland DMA-BUF engine on Apple Silicon M2 Linux. Links against <strong>libc.so.6 only</strong> with <strong>zero heap malloc</strong> in the hot loop and a 2.57 MiB standalone binary footprint.
-          </p>
-          <p class="i18n-ru">
-            Bare-metal движок на C23, AArch64 ASM, Vulkan 1.4 и прямом Wayland DMA-BUF под Apple Silicon M2 Linux. Единственная внешняя зависимость &mdash; <strong>libc.so.6</strong>, <strong>0 вызовов malloc</strong> в игровом цикле, размер бинарника 2,57 MiB.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">libc.so.6 only</span><span class="i18n-ru">Только libc.so.6</span></span>
-            <span class="spec"><span class="i18n-en">0 malloc</span><span class="i18n-ru">0 вызовов malloc</span></span>
-            <span class="spec">Vulkan 1.4</span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://github.com/a4ns/qblocks-zero" target="_blank" rel="noopener">
-              <span class="i18n-en">GitHub Repo &nearr;</span>
-              <span class="i18n-ru">Репозиторий &nearr;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 4. open-h14-cc -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill i18n-en">Compiler &amp; Formal Verification</span>
-            <span class="pill i18n-ru">Компилятор и верификация</span>
-            <span class="card-meta">Rust &middot; Apple M2 ANE &middot; Z3</span>
-          </div>
-          <h3>open-h14-cc</h3>
-          <p class="i18n-en">
-            Clean-room, zero-dependency Rust compiler, 3D SRAM tile scheduler, <strong>Z3 QF_BV formal verifier</strong>, and 32 MiB cycle-accurate simulator targeting the Apple M2 Neural Engine (<code>drm/ane_accel</code>).
-          </p>
-          <p class="i18n-ru">
-            Clean-room компилятор на Rust без внешних зависимостей, 3D-планировщик SRAM-тайлов, <strong>формальный верификатор Z3 QF_BV</strong> и 32 MiB симулятор для Apple M2 Neural Engine (<code>drm/ane_accel</code>).
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">Rust Compiler</span><span class="i18n-ru">Компилятор Rust</span></span>
-            <span class="spec"><span class="i18n-en">Z3 QF_BV Verifier</span><span class="i18n-ru">Верификатор Z3 QF_BV</span></span>
-            <span class="spec"><span class="i18n-en">32 MiB SRAM Sim</span><span class="i18n-ru">Симулятор 32 MiB SRAM</span></span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://github.com/a4ns/open-h14-cc" target="_blank" rel="noopener">
-              <span class="i18n-en">GitHub Repo &nearr;</span>
-              <span class="i18n-ru">Репозиторий &nearr;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 5. amx-worldfork -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill i18n-en">Hypervisor &amp; Systems</span>
-            <span class="pill i18n-ru">Гипервизор и KVM</span>
-            <span class="card-meta">ARM64 /dev/kvm &middot; CoW</span>
-          </div>
-          <h3>amx-worldfork</h3>
-          <p class="i18n-en">
-            Bare-metal Apple Silicon <code>/dev/kvm</code> 4-way speculative micro-VM copy-on-write fork engine (<strong>1.79 &micro;s rewind</strong>, zero userfaultfd) paired with a hardware-watchpoint Time-Travel Debugger.
-          </p>
-          <p class="i18n-ru">
-            Bare-metal движок 4-way спекулятивного CoW-форка микро-ВМ на Apple Silicon <code>/dev/kvm</code> (<strong>откат за 1,79 мкс</strong> без userfaultfd) и отладчик Time-Travel на аппаратных watchpoint-точках.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">/dev/kvm CoW Fork</span><span class="i18n-ru">CoW-форк /dev/kvm</span></span>
-            <span class="spec"><span class="i18n-en">1.79 &micro;s Rewind</span><span class="i18n-ru">Откат за 1,79 мкс</span></span>
-            <span class="spec"><span class="i18n-en">Time-Travel Debugger</span><span class="i18n-ru">Time-Travel отладчик</span></span>
-          </div>
-          <div class="card-actions">
-            <a class="action-link" href="https://github.com/a4ns/amx-worldfork" target="_blank" rel="noopener">
-              <span class="i18n-en">GitHub Repo &nearr;</span>
-              <span class="i18n-ru">Репозиторий &nearr;</span>
-            </a>
-          </div>
-        </article>
-
-        <!-- 6. Q. + Soz v3.1 -->
-        <article class="card">
-          <div class="card-top">
-            <span class="pill i18n-en">Private Production System</span>
-            <span class="pill i18n-ru">Приватная продакшн-система</span>
-            <span class="card-meta"><span class="i18n-en">Pure Rust &middot; Voice &amp; AI OS</span><span class="i18n-ru">Чистый Rust &middot; Голосовой AI OS</span></span>
-          </div>
-          <h3>Q. + Soz v3.1</h3>
-          <p class="i18n-en">
-            Personal pure-Rust Voice &amp; Second-Brain AI operating layer built for daily 50+ hrs/week execution: <strong>548ms warm voice-to-intent dictation</strong>, local hybrid memory indexing, and <strong>3.1 MiB combined live daemon footprint</strong> on ARM64 Linux.
-          </p>
-          <p class="i18n-ru">
-            Персональный чисто-Rust голосовой и Second-Brain AI-слой для ежедневной работы 50+ ч/нед: <strong>тёплая голосовая диктовка за 548 мс</strong>, локальная гибридная память и <strong>3,1 MiB суммарного резидентного следа демонов</strong> на ARM64 Linux.
-          </p>
-          <div class="spec-row">
-            <span class="spec"><span class="i18n-en">548ms Warm Dictation</span><span class="i18n-ru">Диктовка за 548 мс</span></span>
-            <span class="spec"><span class="i18n-en">3.1 MiB Live Daemons</span><span class="i18n-ru">3,1 MiB RAM демонов</span></span>
-            <span class="spec"><span class="i18n-en">Pure Rust &middot; Private</span><span class="i18n-ru">Rust &middot; Приватно</span></span>
-          </div>
-        </article>
-
+      <div class="section-head">
+        <span class="section-title i18n-en">02 · Product &amp; Applied Prototypes</span>
+        <span class="section-title i18n-ru">02 · Продукты и прототипы</span>
+        <span class="section-title">Selected</span>
       </div>
-    </section>
 
-    <!-- SECTION 03: Education & Paid Trial Sprint -->
-    <section id="background">
-      <div class="section-header">
-        <div>
-          <div class="section-kicker">03 &mdash; <span class="i18n-en">Credentials &amp; Engagement</span><span class="i18n-ru">Образование и формат работы</span></div>
-          <h2 class="section-title i18n-en">Background &amp; 1-Week Paid Trial Sprint</h2>
-          <h2 class="section-title i18n-ru">Образование и 1-недельный тестовый спринт</h2>
+      <section class="list" aria-label="Product Prototypes">
+        <a class="mini-card" href="https://ed-fi.vercel.app" target="_blank" rel="noopener">
+          <div class="mini-top">
+            <div class="mini-title">EdFi</div>
+            <span class="pill">Live Demo &#8599;</span>
+          </div>
+          <p class="card-desc i18n-en">
+            Interactive Learn-to-Earn campus reward economy and wallet prototype with QR receipt flows, tokenomics modeling, and market explorer.
+          </p>
+          <p class="card-desc i18n-ru">
+            Интерактивный прототип кампусной Learn-to-Earn экономики с кошельком, QR-сценариями и моделью токеномики.
+          </p>
+        </a>
+
+        <div class="mini-card">
+          <div class="mini-top">
+            <div class="mini-title">
+              <span class="i18n-en">Localization &amp; Financial QA Tools</span>
+              <span class="i18n-ru">Инструменты локализации и фин-аналитики</span>
+            </div>
+            <span class="pill">Private</span>
+          </div>
+          <p class="card-desc i18n-en">
+            Offline multilingual QA pipelines, client-side P&amp;L turnaround modeling workbenches, and AI-assisted product validation tools.
+          </p>
+          <p class="card-desc i18n-ru">
+            Офлайн-пайплайны проверки локализации, браузерные модели P&amp;L-аналитики и инструменты быстрой продуктовой валидации.
+          </p>
         </div>
-      </div>
-
-      <div class="closing-grid">
-        <div class="card">
-          <div class="edu-block">
-            <div class="edu-head">
-              <div class="edu-school i18n-en">University of Arizona (USA) &times; Kozybayev University</div>
-              <div class="edu-school i18n-ru">University of Arizona (США) &times; Kozybayev University</div>
-              <div class="edu-date"><span class="i18n-en">2023 &ndash; Jul 2027</span><span class="i18n-ru">2023 &ndash; июль 2027</span></div>
-            </div>
-            <div class="edu-detail i18n-en">
-              Dual-Degree B.S. in Business &amp; Management &mdash; <strong>GPA: 3.78 / 4.00 (Honors Track)</strong>. US English-medium curriculum; classroom coursework complete with immediate <strong>50+ hrs/week</strong> full-time availability.
-            </div>
-            <div class="edu-detail i18n-ru">
-              Двойной диплом бакалавра «Бизнес и менеджмент (US)» &mdash; <strong>GPA: 3.78 / 4.00 (Honors Track)</strong>. Англоязычная программа США; аудиторные занятия завершены, доступен <strong>50+ ч/нед</strong> на полный день.
-            </div>
-          </div>
-
-          <div class="edu-block">
-            <div class="edu-head">
-              <div class="edu-school">Mykolas Romeris University (Vilnius, Lithuania)</div>
-              <div class="edu-date"><span class="i18n-en">Jan 2026 &ndash; Jun 2026</span><span class="i18n-ru">Янв 2026 &ndash; Июн 2026</span></div>
-            </div>
-            <div class="edu-detail i18n-en">
-              European Union Academic Exchange Semester &mdash; International Business, European Regulatory Frameworks &amp; Cross-Border Finance (English Medium).
-            </div>
-            <div class="edu-detail i18n-ru">
-              Семестр академического обмена в ЕС &mdash; международный бизнес, европейское регулирование и трансграничные финансы (на английском языке).
-            </div>
-          </div>
-
-          <div class="edu-block">
-            <div class="edu-head">
-              <div class="edu-school i18n-en">Languages &amp; Location</div>
-              <div class="edu-school i18n-ru">Языки и локация</div>
-              <div class="edu-date">UTC+5</div>
-            </div>
-            <div class="edu-detail i18n-en">
-              <strong>English</strong> (C1 Advanced) &middot; <strong>Russian</strong> (Native) &middot; <strong>Kazakh</strong> (Native).<br>
-              Kazakhstan (UTC+5) &mdash; Remote Global (EU &amp; US overlap) / Open to Relocation.
-            </div>
-            <div class="edu-detail i18n-ru">
-              <strong>Английский</strong> (C1 Advanced) &middot; <strong>Русский</strong> (родной) &middot; <strong>Казахский</strong> (родной).<br>
-              Казахстан (UTC+5) &middot; Удалённо по миру (пересечение с ЕС/США) / готов к релокации.
-            </div>
-          </div>
-        </div>
-
-        <div class="card trial-card">
-          <div class="card-top">
-            <span class="pill pill-award i18n-en">Fastest Way to Evaluate</span>
-            <span class="pill pill-award i18n-ru">Быстрый формат проверки</span>
-            <span class="card-meta"><span class="i18n-en">50+ hrs/wk</span><span class="i18n-ru">50+ ч/нед</span></span>
-          </div>
-          <h3 class="i18n-en">1-Week Paid Trial Sprint</h3>
-          <h3 class="i18n-ru">Оплачиваемый тестовый спринт (1 неделя)</h3>
-          <p class="i18n-en" style="flex-grow:0; margin-bottom:14px;">
-            Hiring a <strong>Founder's Associate, AI Product Builder, Strategy / GTM Analyst, or Associate PM</strong>? Skip theoretical case loops &mdash; assign one real bottleneck and judge shipped output in 7 days:
-          </p>
-          <p class="i18n-ru" style="flex-grow:0; margin-bottom:14px;">
-            Ищете <strong>Founder's Associate, AI Product Builder, бизнес-аналитика или Associate PM</strong>? Вместо абстрактных интервью передайте одну реальную задачу и оцените результат через 7 дней:
-          </p>
-          <ul class="trial-list">
-            <li class="i18n-en">Working interactive web prototype or internal AI workflow</li>
-            <li class="i18n-ru">Живой интерактивный веб-прототип или рабочий AI-пайплайн</li>
-            <li class="i18n-en">Unit-economics, P&amp;L, or competitor teardown with clear KPIs</li>
-            <li class="i18n-ru">Расчёт unit-экономики, P&amp;L или конкурентный разбор с KPI</li>
-            <li class="i18n-en">Clean handoff docs ready for engineering or leadership review</li>
-            <li class="i18n-ru">Чистая документация, готовая к передаче команде или руководству</li>
-          </ul>
-          <div class="card-actions">
-            <a class="btn btn-primary" href="https://t.me/nsrkz" target="_blank" rel="noopener">
-              <span class="i18n-en">Message on Telegram &nearr;</span>
-              <span class="i18n-ru">Написать в Telegram &nearr;</span>
-            </a>
-            <a class="btn" href="mailto:ngsrqz@gmail.com">
-              <span class="i18n-en">Email ngsrqz@gmail.com</span>
-              <span class="i18n-ru">Написать на почту</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>
-        <span class="i18n-en">Ansar Kazbekov &middot; Kazakhstan (UTC+5) &middot; +7 777 609 4064</span>
-        <span class="i18n-ru">Ансар Казбеков &middot; Казахстан (UTC+5) &middot; +7 777 609 4064</span>
-      </div>
-      <div class="footer-links">
-        <a href="files/Ansar_Kazbekov_CV_EN.pdf" target="_blank" rel="noopener">CV EN</a>
-        <a href="files/Ansar_Kazbekov_CV_RU.pdf" target="_blank" rel="noopener">CV RU</a>
-        <a href="files/Ansar_Kazbekov_CV_AI_Tutor_EN.pdf" target="_blank" rel="noopener"><span class="i18n-en">AI Tutor CV</span><span class="i18n-ru">AI-тьютор CV (EN)</span></a>
-        <a href="https://github.com/a4ns" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://t.me/nsrkz" target="_blank" rel="noopener">@nsrkz</a>
-      </div>
-    </footer>
-
+      </section>
+    </div>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">
-    <span class="i18n-en">Copied ngsrqz@gmail.com</span>
-    <span class="i18n-ru">Скопировано: ngsrqz@gmail.com</span>
-  </div>
+  <footer>
+    <div class="wrap foot-inner">
+      <div>Ansar K. &middot; Selected Works</div>
+      <div class="foot-links">
+        <a href="https://github.com/a4ns" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://ed-fi.vercel.app" target="_blank" rel="noopener">EdFi</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    function setLang(lang) {
-      var isRu = lang === 'ru';
-      document.body.classList.toggle('ru', isRu);
-      document.documentElement.lang = isRu ? 'ru' : 'en';
-      document.title = isRu
-        ? 'Ансар Казбеков — AI Product Builder и стратегический аналитик'
-        : 'Ansar Kazbekov — AI Product Builder & Strategy Analyst';
-      var btnEn = document.getElementById('btn-en');
-      var btnRu = document.getElementById('btn-ru');
-      btnEn.classList.toggle('active', !isRu);
-      btnRu.classList.toggle('active', isRu);
-      btnEn.setAttribute('aria-pressed', String(!isRu));
-      btnRu.setAttribute('aria-pressed', String(isRu));
-      try { localStorage.setItem('a4ns_lang', isRu ? 'ru' : 'en'); } catch (e) {}
-    }
-
-    function copyEmail() {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText('ngsrqz@gmail.com').catch(function() {});
+    (function () {
+      var root = document.documentElement;
+      var btnEn = document.getElementById("btn-en");
+      var btnRu = document.getElementById("btn-ru");
+      function setLang(lang) {
+        root.setAttribute("data-lang", lang);
+        root.setAttribute("lang", lang);
+        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        btnRu.setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
       }
-      var t = document.getElementById('toast');
-      t.classList.add('show');
-      setTimeout(function() { t.classList.remove('show'); }, 2200);
-    }
-
-    (function initLang() {
-      var params = new URLSearchParams(window.location.search);
-      var q = params.get('lang');
-      if (q === 'ru' || q === 'en') {
-        setLang(q);
-        return;
-      }
-      try {
-        var saved = localStorage.getItem('a4ns_lang');
-        if (saved === 'ru') setLang('ru');
-      } catch (e) {}
+      btnEn.addEventListener("click", function () { setLang("en"); });
+      btnRu.addEventListener("click", function () { setLang("ru"); });
     })();
   </script>
 </body>

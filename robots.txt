@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-
+Disallow: /files/*.pdf
 Sitemap: https://a4ns.github.io/sitemap.xml
